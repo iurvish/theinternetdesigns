@@ -198,4 +198,12 @@
   }
 }
 
-
+/* The indeterminate bar on a website card while its site loads. */
+@keyframes site-loader {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 260% 0;
+  }
+}

@@ -19,6 +19,8 @@ import { getCorpusIndex } from "@/lib/corpus";
 import { searchCorpus } from "@/lib/corpus/search";
 import { similarCorpusPosts } from "@/lib/corpus/similar";
 import type { FacetKind } from "./search-filter";
+import { CURATED_SITES } from "./curated-sites";
+import { siteHost } from "./site-host";
 
 /**
  * Two independent axes, not one. `featured` / `hiddenGems` are *subsets* of the
@@ -42,6 +44,12 @@ export type PostListItem = {
   sourceUrl: string;
   /** Live site for the Websites surface; null for everything else. */
   siteUrl: string | null;
+  /** Still of `siteUrl` for the card, when one has been captured. */
+  siteShot?: string | null;
+  /** Website chip this entry sits under; curated entries only. */
+  siteCategory?: string;
+  /** False when the site refuses to be framed. */
+  embeddable?: boolean;
   source:
     | "x"
     | "threads"
@@ -117,6 +125,15 @@ export async function getRecentPosts(
   const direction = opts.order ?? "recent";
   const surface = opts.surface ?? "designs";
 
+  if (surface === "websites") {
+    const all = await websiteEntries(view, direction);
+    const sites =
+      opts.category && opts.category !== "all"
+        ? all.filter((s) => s.siteCategory === opts.category)
+        : all;
+    return sites.slice(offset, offset + limit);
+  }
+
   try {
     const index = await getCorpusIndex();
     // Gallery "Recently" = newest additions first (createdAt), not the source
@@ -137,10 +154,7 @@ export async function getRecentPosts(
 
     // Surface first — it's the coarsest cut and the cheapest.
     const isWebsite = index.websitePositions;
-    order =
-      surface === "websites"
-        ? order.filter((position) => isWebsite.has(position))
-        : order.filter((position) => !isWebsite.has(position));
+    order = order.filter((position) => !isWebsite.has(position));
 
     if (opts.category && opts.category !== "all") {
       const inCategory = index.byFacet.category.get(opts.category);
@@ -157,6 +171,41 @@ export async function getRecentPosts(
     // falls back to a direct read rather than rendering an empty gallery.
     return feedPageFallback(limit, offset, opts.category ?? null);
   }
+}
+
+/**
+ * The curated list plus any published post with a `siteUrl`. The curated entry
+ * wins when both point at one host. `featured` / `hidden_gems` are flags on
+ * posts, so those views hold posts only.
+ */
+async function websiteEntries(
+  view: FeedView,
+  direction: FeedOrder,
+): Promise<PostListItem[]> {
+  let fromPosts: PostListItem[] = [];
+  try {
+    const index = await getCorpusIndex();
+    const positions =
+      view === "featured"
+        ? index.featured
+        : view === "hidden_gems"
+          ? index.hiddenGems
+          : index.recent;
+    fromPosts = positions
+      .filter((position) => index.websitePositions.has(position))
+      .map((position) => index.cards[position]!);
+  } catch {
+    // The curated list needs no database, so an unreachable one costs only
+    // the post-backed entries.
+  }
+
+  const curated = view === "all" ? CURATED_SITES : [];
+  const hosts = new Set(curated.map((s) => siteHost(s.siteUrl!)));
+  const all = [
+    ...curated,
+    ...fromPosts.filter((p) => !hosts.has(siteHost(p.siteUrl!))),
+  ];
+  return direction === "oldest" ? all.reverse() : all;
 }
 
 export async function getPostsByCategory(

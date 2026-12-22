@@ -119,9 +119,13 @@ splits them. The surface is part of the feed cache key
 (`surface|category|view|order`) — drop it and a view switch reads another
 surface's page.
 
-A website entry renders a `WebsiteCard`: a live `<iframe>` of the site scaled
-into the tile, plus a favicon/name/host row. Clicking opens `WebsitePreview`,
-a dialog with the site framed full-size and an "Open Site" button.
+A website entry renders a `WebsiteCard`: a still screenshot plus a
+favicon/name/host row. Hovering loads the site in a scaled `<iframe>` inside the
+tile, where it can be scrolled and clicked; leaving unmounts it. The corner
+button, the row, or a tap opens `WebsitePreview`, a full-size dialog. Sites
+that refuse framing are marked `"still"` and never load. The chips are
+`features/posts/website-categories.ts`, separate from design categories; only
+curated entries carry one, so post-backed sites show under All.
 
 - **`posts.site_url` is the live site; `source_url` is the X post or pin.** They
   are not interchangeable. Only the admin app writes `site_url`, so it is
@@ -131,31 +135,19 @@ a dialog with the site framed full-size and an "Open Site" button.
   Every URL in it was checked to send neither `X-Frame-Options` nor a
   `frame-ancestors` CSP, so the frame actually loads; re-check before adding
   one. `--clear` wipes the column.
-- The same `WebsiteCard` renders in both the SSR and hydrated trees (it carries
-  no Motion), so the markup is byte-identical and nothing resizes on hydration.
+- The same `WebsiteCard` renders in both the SSR and hydrated trees, so the
+  markup is identical and nothing resizes on hydration.
   `postAspectRatioValue` must return the tile's ratio for these, or the column
   packer works from a height the card never has.
-- **The tile's height comes from `FRAME_H`.** The frame renders at 1280px wide
-  (so you see the desktop layout, not the mobile breakpoint) and is scaled by
-  `measuredWidth / FRAME_W`; the tile's `aspect-ratio` is `FRAME_W / FRAME_H`,
-  so the two always match. The scale is measured with a `ResizeObserver`
-  because CSS cannot divide a length by a length to get a unitless factor.
-- **Card frames scroll but never take a click.** The frame is
-  `pointer-events-none`, so the whole card stays one button that opens the
-  dialog; scrolling is reimplemented in `LiveTile`, which renders a
-  `FRAME_RENDER_H`-tall strip and moves its `top` on a non-passive `wheel`
-  listener. You cannot scroll a cross-origin frame from the parent, and making
-  it interactive hands it the clicks too — this is the only split that gives
-  both. The handler stops calling `preventDefault` at either end of the strip
-  so the feed takes the wheel back instead of the card trapping it. React's
-  `onWheel` won't work here: it routes through a passive root listener.
-- Frames mount via `IntersectionObserver` 1200px ahead and unmount 20s after
-  leaving. Each one is a full page load — mount them all and the feed stalls;
-  unmount them instantly and a scroll up-and-back reloads everything.
-- **Never use `post.thumbnail` as the frame's placeholder.** It's a screenshot
-  of the design the post came from, not of the site, so it flashed an
-  unrelated page under every card. Both the card and the dialog use a plain
-  skeleton.
+- **Only the hovered card runs a site.** A grid of live frames made the feed
+  hang. Hover intent starts on `pointermove`, not `pointerenter`, so scrolling
+  cards under a still pointer loads nothing.
+- Stills live in `public/site-shots/`, made by
+  `node scripts/capture-site-shots.mjs` (local Chrome). Run it after adding to
+  `features/posts/curated-sites.ts`. Intro-gated sites use their `og:image`
+  instead (`HAND_SAVED` in the script). Post-backed entries have no still.
+- **Never use `post.thumbnail` for a website.** It's a screenshot of the design
+  the post came from, not of the site.
 - Websites cap at three columns (`maxColumns`): a fourth shrinks a scaled
   desktop page past readable.
 - **Framing fails for a large share of sites** (`X-Frame-Options`,

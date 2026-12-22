@@ -1,73 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PostListItem } from "./queries";
+import { siteHost } from "./site-host";
 
 /**
- * The frame renders at a desktop width and is scaled down to the tile, so the
- * preview shows the site's desktop layout rather than its mobile breakpoint
- * cramped into a card. `FRAME_H` is the slice of page the tile shows, and the
- * tile's `aspect-ratio` is derived from it, so the two always match.
+ * A live frame renders at a desktop size and is scaled down to the tile, so it
+ * shows the desktop layout, not the mobile breakpoint. The screenshots in
+ * `public/site-shots` are taken at the same size.
  */
-const FRAME_W = 1280;
-const FRAME_H = 1500;
-const TILE_ASPECT = `${FRAME_W} / ${FRAME_H}`;
+const FRAME_W = 1440;
+const FRAME_H = 900;
 
-/**
- * How much page the frame actually renders. Taller than the tile on purpose:
- * that surplus is what the wheel scrolls through.
- *
- * Scrolling a cross-origin frame from the parent is impossible — the document
- * isn't reachable — and making the frame itself interactive hands it the
- * clicks too, which is the thing we don't want. So the frame renders a long
- * strip, stays `pointer-events-none`, and the tile moves it under the window
- * it is clipped by. The reader scrolls the site; every click is still ours.
- */
-const FRAME_RENDER_H = 4200;
-const MAX_OFFSET = FRAME_RENDER_H - FRAME_H;
-
-/**
- * The page owns the wheel by default. A tile only takes it once the pointer
- * has been still inside it for this long, and any page scroll disarms every
- * tile again — so scrolling down the feed never gets caught by a card you
- * happen to pass over, and pausing on one then scrolling moves the preview.
- */
-const ARM_DELAY_MS = 350;
-/** A page scroll this recent means the gesture belongs to the page. */
-const PAGE_SCROLL_GRACE_MS = 300;
-
-/**
- * The masonry packer needs the same number, or it balances columns against a
- * height these cards never have. Exported so the two cannot drift.
- */
+/** The masonry packer needs the tile's ratio; exported so the two can't drift. */
 export const WEBSITE_TILE_RATIO = FRAME_W / FRAME_H;
 
-/**
- * Start loading well before the card scrolls in — a site is a whole page load,
- * so waiting until it is on screen means watching it paint. Unmount a while
- * after it leaves: each of these is a live site, and keeping every card that
- * has ever been seen mounted would leave dozens running. The delay is what
- * stops a scroll up-and-back from reloading everything.
- */
-const MOUNT_MARGIN = "1200px";
-const UNMOUNT_DELAY_MS = 20_000;
+/** The pointer has to stay this long, so sweeping across the grid loads nothing. */
+const HOVER_DELAY_MS = 250;
+/** `load` waits for every subresource; heavy sites are usable well before it. */
+const REVEAL_AFTER_MS = 6000;
 
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/35";
 
-/**
- * Host without `www.`, for display. Falls back to the raw string so a
- * malformed URL still renders something rather than blanking the card.
- */
-export function siteHost(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-  }
-}
+export { siteHost };
 
 /** Google's favicon service — no key, and it falls back to a globe itself. */
 export function faviconFor(url: string, size = 64): string {
@@ -77,10 +36,11 @@ export function faviconFor(url: string, size = 64): string {
 }
 
 /**
- * A site, not a screenshot: the tile is the live page and the wheel scrolls
- * through it, but every click belongs to the card — it opens the site
- * full-size in a dialog. See `LiveTile` for why that split is possible, and
- * `WebsitePreview` for the dialog.
+ * A still image until the reader hovers, then the real site, which they can
+ * scroll and click inside the card. Only the hovered card ever runs a site:
+ * a grid of live ones is what made the feed hang.
+ *
+ * Touch devices have no hover, so a tap opens the full-size dialog instead.
  */
 export function WebsiteCard({
   post,
@@ -95,24 +55,29 @@ export function WebsiteCard({
   const name = post.title?.trim() || host;
 
   return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-label={`Preview ${name}`}
+    <div
       className={cn(
-        "group block w-full rounded-xl border border-line-strong bg-panel p-1.5 text-left",
-        // Border and lift only — no shadow. Nothing here changes the card's
-        // size, so the grid around it cannot reflow on hover.
-        "transition-[border-color,transform] duration-200 ease-out",
-        "hover:-translate-y-px hover:border-ink-4/40",
-        "active:translate-y-0 active:scale-[0.995]",
-        "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        FOCUS,
+        "group w-full rounded-xl border border-line-strong bg-panel p-1.5",
+        "transition-[border-color] duration-150 ease-out hover:border-ink-4/40",
       )}
     >
-      <LiveTile siteUrl={siteUrl} name={name} />
+      <LiveTile
+        siteUrl={siteUrl}
+        name={name}
+        shot={post.siteShot ?? null}
+        embeddable={post.embeddable !== false}
+        onOpen={onOpen}
+      />
 
-      <div className="flex items-center gap-2 px-1.5 pb-0.5 pt-2.5">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Preview ${name}`}
+        className={cn(
+          "flex w-full items-center gap-2 rounded-md px-1.5 pb-0.5 pt-2.5 text-left",
+          FOCUS,
+        )}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- third-party
             favicon host, not worth a remotePatterns entry for a 16px icon. */}
         <img
@@ -134,217 +99,144 @@ export function WebsiteCard({
           strokeWidth={2}
           aria-hidden
         />
-      </div>
-    </button>
+      </button>
+    </div>
   );
 }
 
-/**
- * The live page, scaled into the tile, scrollable but not clickable.
- *
- * The frame is `pointer-events-none`, so clicks and taps fall through to the
- * card button behind it. Scrolling is ours: a non-passive `wheel` listener
- * moves the frame's `top` within the clipped tile.
- *
- * Two rules keep that from stealing the page's scroll, which is the usual way
- * embedded previews go wrong:
- *
- *  1. A tile is disarmed until the pointer has rested in it for
- *     `ARM_DELAY_MS`, and any page scroll disarms it again. Scrolling down the
- *     feed therefore passes straight over cards; pausing on one and then
- *     scrolling moves the preview.
- *  2. At either end of the strip the handler stops calling `preventDefault`,
- *     so the wheel returns to the page rather than dead-ending in the card.
- *
- * Deliberately *not* backed by `post.thumbnail`: that screenshot belongs to
- * the design the post was captured from and has nothing to do with the site
- * this card points at, so using it as the placeholder made every card flash an
- * unrelated design before the frame arrived. A plain skeleton is honest.
- */
-function LiveTile({ siteUrl, name }: { siteUrl: string; name: string }) {
+function LiveTile({
+  siteUrl,
+  name,
+  shot,
+  embeddable,
+  onOpen,
+}: {
+  siteUrl: string;
+  name: string;
+  shot: string | null;
+  embeddable: boolean;
+  onOpen: () => void;
+}) {
   const boxRef = useRef<HTMLDivElement>(null);
+  const timer = useRef(0);
+  // 0 until the pointer has settled; the tile's scale once the frame mounts.
   const [scale, setScale] = useState(0);
-  const [mounted, setMounted] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [offset, setOffset] = useState(0);
-  // Mirrored in a ref so the wheel listener reads the live value without the
-  // effect having to re-bind every time it flips.
-  const [armed, setArmed] = useState(false);
-  const armedRef = useRef(false);
+  const [ready, setReady] = useState(false);
+  const live = scale > 0;
 
-  // Scale is measured, not computed in CSS: there is no way to divide a length
-  // by a length to get the unitless factor `transform: scale()` needs.
+  const stop = () => {
+    window.clearTimeout(timer.current);
+    setScale(0);
+    setReady(false);
+  };
+
+  // Started by movement, not `pointerenter`: scrolling the page slides cards
+  // under a still pointer, and that must not load anything.
+  const arm = (e: React.PointerEvent) => {
+    if (!embeddable || e.pointerType !== "mouse" || live) return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      const width = boxRef.current?.clientWidth ?? 0;
+      setScale(width / FRAME_W);
+    }, HOVER_DELAY_MS);
+  };
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      const w = entry?.contentRect.width ?? 0;
-      if (w > 0) setScale(w / FRAME_W);
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    let unmountTimer = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          window.clearTimeout(unmountTimer);
-          setMounted(true);
-        } else {
-          unmountTimer = window.setTimeout(() => {
-            setMounted(false);
-            setLoaded(false);
-            setOffset(0);
-          }, UNMOUNT_DELAY_MS);
-        }
-      },
-      { rootMargin: MOUNT_MARGIN },
-    );
-    io.observe(el);
-    return () => {
-      window.clearTimeout(unmountTimer);
-      io.disconnect();
-    };
-  }, []);
-
-  // Bound to the element rather than via `onWheel`: React routes wheel through
-  // a passive root listener, where `preventDefault()` is a no-op.
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el || !loaded || scale <= 0) return;
-
-    let armTimer = 0;
-    let lastPageScroll = 0;
-    // Seeded from `:hover`, not from `pointerenter`. This effect re-runs when
-    // the frame finishes loading, and by then the pointer is usually already
-    // inside the tile — waiting for an enter event that has already fired
-    // meant the tile never armed at all.
-    let inside = el.matches(":hover");
-
-    const setArmedState = (next: boolean) => {
-      if (armedRef.current === next) return;
-      armedRef.current = next;
-      setArmed(next);
-    };
-    const arm = () => {
-      window.clearTimeout(armTimer);
-      if (!inside) return;
-      armTimer = window.setTimeout(() => setArmedState(inside), ARM_DELAY_MS);
-    };
-    const disarm = () => {
-      window.clearTimeout(armTimer);
-      setArmedState(false);
-    };
-
-    const onEnter = () => {
-      inside = true;
-      arm();
-    };
-    const onLeave = () => {
-      inside = false;
-      disarm();
-    };
-    // Movement restarts the clock: resting in the tile is the signal, not
-    // merely being inside it while the page slides past underneath.
-    const onMove = () => {
-      inside = true;
-      if (!armedRef.current) arm();
-    };
-    const onPageScroll = () => {
-      lastPageScroll = Date.now();
-      disarm();
-      arm();
-    };
-
-    const onWheel = (e: WheelEvent) => {
-      const dy = e.deltaY;
-      if (dy === 0 || !armedRef.current) return;
-      if (Date.now() - lastPageScroll < PAGE_SCROLL_GRACE_MS) return;
-      setOffset((prev) => {
-        // Divide by the scale so a wheel tick moves the preview the same
-        // number of on-screen pixels it would move the page.
-        const next = Math.min(MAX_OFFSET, Math.max(0, prev + dy / scale));
-        // Only swallow the event while there is somewhere left to go, so the
-        // feed takes over at the ends instead of the card trapping the wheel.
-        if (next !== prev) e.preventDefault();
-        return next;
-      });
-    };
-
-    arm();
-
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointerleave", onLeave);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("scroll", onPageScroll, { passive: true });
-    return () => {
-      window.clearTimeout(armTimer);
-      el.removeEventListener("pointerenter", onEnter);
-      el.removeEventListener("pointerleave", onLeave);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("wheel", onWheel);
-      window.removeEventListener("scroll", onPageScroll);
-    };
-  }, [loaded, scale]);
+    if (!live || ready) return;
+    const id = window.setTimeout(() => setReady(true), REVEAL_AFTER_MS);
+    return () => window.clearTimeout(id);
+  }, [live, ready]);
 
   return (
     <div
       ref={boxRef}
+      onPointerMove={arm}
+      onPointerLeave={stop}
       className="relative w-full overflow-hidden rounded-lg border border-line bg-skel"
-      style={{ aspectRatio: TILE_ASPECT }}
+      style={{ aspectRatio: `${FRAME_W} / ${FRAME_H}` }}
     >
-      {!loaded ? (
-        <div
-          className="absolute inset-0 animate-pulse bg-skel motion-reduce:animate-none"
-          aria-hidden
+      {shot ? (
+        <Image
+          src={shot}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
         />
-      ) : null}
-
-      {/* Says when the wheel belongs to the preview. Without it the handover
-          is invisible and the tile looks broken until it happens to work. */}
-      {loaded ? (
-        <span
-          className={cn(
-            "pointer-events-none absolute bottom-2 left-2 z-10 rounded-full bg-ink/80 px-2 py-1",
-            "text-[0.6875rem] font-medium tracking-tight text-white backdrop-blur-sm",
-            "transition-opacity duration-200 ease-out motion-reduce:transition-none",
-            armed ? "opacity-0" : "opacity-0 group-hover:opacity-100",
-          )}
-        >
-          Hold to scroll
+      ) : (
+        <span className="absolute inset-0 flex items-center justify-center px-4 text-sm font-medium tracking-tight text-ink-2">
+          {name}
         </span>
-      ) : null}
+      )}
 
-      {mounted && scale > 0 ? (
+      {live ? (
         <iframe
           src={siteUrl}
-          title={`${name} preview`}
-          tabIndex={-1}
-          aria-hidden
-          // Nothing in here is interactive, so the frame gets the narrowest
-          // sandbox that still renders the page.
-          sandbox="allow-scripts allow-same-origin"
+          title={`${name} live preview`}
+          // No top navigation and no popups: a card can't take the reader away.
+          sandbox="allow-scripts allow-same-origin allow-forms"
           referrerPolicy="no-referrer"
-          onLoad={() => setLoaded(true)}
+          onLoad={() => setReady(true)}
           style={{
             width: FRAME_W,
-            height: FRAME_RENDER_H,
-            top: -offset * scale,
+            height: FRAME_H,
             transform: `scale(${scale})`,
             transformOrigin: "top left",
           }}
           className={cn(
-            "pointer-events-none absolute left-0 border-0 bg-panel",
+            "absolute left-0 top-0 border-0 bg-panel",
             "transition-opacity duration-200 ease-out motion-reduce:transition-none",
-            loaded ? "opacity-100" : "opacity-0",
+            // Until it shows, the wheel and clicks stay with the page.
+            ready ? "opacity-100" : "pointer-events-none opacity-0",
           )}
         />
+      ) : (
+        // Only while nothing is running: a tap or click on a still tile opens
+        // the dialog.
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          onClick={onOpen}
+          className="absolute inset-0 cursor-pointer"
+        />
+      )}
+
+      {live && !ready ? (
+        <div
+          className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/45"
+          role="status"
+          aria-label={`Loading ${name}`}
+        >
+          <span className="h-1 w-16 overflow-hidden rounded-full bg-white/30">
+            <span className="block h-full w-2/5 animate-[site-loader_1s_ease-in-out_infinite] rounded-full bg-white motion-reduce:w-full motion-reduce:animate-pulse" />
+          </span>
+        </div>
       ) : null}
+
+      {/* Without this, a card that never loads on hover looks broken. */}
+      {!embeddable ? (
+        <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-1 text-[0.6875rem] font-medium tracking-tight text-white opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
+          No live preview
+        </span>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Open ${name} full screen`}
+        className={cn(
+          "absolute right-2 top-2 flex size-8 items-center justify-center rounded-lg bg-ink/75 text-white",
+          "opacity-0 transition-[opacity,scale] duration-150 ease-out",
+          "focus-visible:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100",
+          "active:scale-[0.96] motion-reduce:active:scale-100",
+          FOCUS,
+        )}
+      >
+        <Maximize2 className="size-4" strokeWidth={2} aria-hidden />
+      </button>
     </div>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState, type RefObject } from "react";
+import { Dialog } from "@base-ui/react/dialog";
 import { ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PostListItem } from "./queries";
@@ -16,23 +15,18 @@ import { faviconFor, siteHost } from "./website-card";
  */
 const FRAME_TIMEOUT_MS = 4000;
 
-const PANEL_IN = { type: "spring", duration: 0.4, bounce: 0.1 } as const;
-const FADE = { duration: 0.18, ease: [0.23, 1, 0.32, 1] } as const;
-
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/35";
 
-const noopSubscribe = () => () => {};
-
-/** True once hydrated — `document` only exists then, and this avoids the
- *  set-state-in-effect the lint rule (rightly) rejects. */
-function useHydrated(): boolean {
-  return useSyncExternalStore(
-    noopSubscribe,
-    () => true,
-    () => false,
-  );
-}
+/**
+ * Backdrop and panel move as one, so they share this: 250ms in, 170ms out.
+ * CSS transitions rather than a JS spring because they retarget when the
+ * dialog is closed mid-open, and keep running while the main thread is busy.
+ */
+const MOTION = cn(
+  "duration-250 ease-[cubic-bezier(0.32,0.72,0,1)]",
+  "data-ending-style:duration-[170ms] data-ending-style:ease-out",
+);
 
 export function WebsitePreview({
   post,
@@ -45,148 +39,154 @@ export function WebsitePreview({
   open: boolean;
   onClose: () => void;
 }) {
-  const mounted = useHydrated();
+  const closeRef = useRef<HTMLButtonElement>(null);
+  // The parent clears `post` the moment it closes, but the panel is still on
+  // screen for the exit, so keep the last one to render.
+  const [shown, setShown] = useState({ post, siteUrl });
+  if (post && post !== shown.post) setShown({ post, siteUrl });
+  // The frame waits for the entrance to finish: mounting a whole site in the
+  // middle of it is what makes an opening dialog stutter.
+  const [settled, setSettled] = useState(false);
 
-  if (!mounted) return null;
-  return createPortal(
-    <AnimatePresence>
-      {open && post && siteUrl ? (
-        <PreviewBody post={post} siteUrl={siteUrl} onClose={onClose} />
-      ) : null}
-    </AnimatePresence>,
-    document.body,
+  return (
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      onOpenChangeComplete={setSettled}
+    >
+      <Dialog.Portal>
+        <Dialog.Backdrop
+          className={cn(
+            "fixed inset-0 z-[200] bg-ink/40 transition-opacity",
+            "data-starting-style:opacity-0 data-ending-style:opacity-0",
+            MOTION,
+          )}
+        />
+        <Dialog.Popup
+          data-website-preview
+          initialFocus={closeRef}
+          className={cn(
+            "fixed inset-3 z-[200] m-auto flex max-h-[52rem] max-w-[78rem] flex-col overflow-hidden sm:inset-6",
+            "rounded-2xl border border-line-strong bg-panel outline-none",
+            "shadow-[0_0_0_1px_rgba(16,24,40,0.04),0_24px_48px_-12px_rgba(16,24,40,0.24)]",
+            "transition-[opacity,scale,translate]",
+            "data-starting-style:translate-y-2 data-starting-style:scale-[0.96] data-starting-style:opacity-0",
+            "data-ending-style:translate-y-1 data-ending-style:scale-[0.98] data-ending-style:opacity-0",
+            // Reduced motion keeps the fade and drops the movement.
+            "motion-reduce:translate-y-0! motion-reduce:scale-100!",
+            MOTION,
+          )}
+        >
+          {shown.post && shown.siteUrl ? (
+            <PreviewBody
+              key={shown.post.id}
+              post={shown.post}
+              siteUrl={shown.siteUrl}
+              settled={settled}
+              closeRef={closeRef}
+            />
+          ) : null}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
 function PreviewBody({
   post,
   siteUrl,
-  onClose,
+  settled,
+  closeRef,
 }: {
   post: PostListItem;
   siteUrl: string;
-  onClose: () => void;
+  settled: boolean;
+  closeRef: RefObject<HTMLButtonElement | null>;
 }) {
+  const embeddable = post.embeddable !== false;
   const host = siteHost(siteUrl);
   const name = post.title?.trim() || host;
   const [loaded, setLoaded] = useState(false);
   const [blocked, setBlocked] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  // Escape closes, and the page behind must not scroll while this is up.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey, true);
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = overflow;
-      window.removeEventListener("keydown", onKey, true);
-    };
-  }, [onClose]);
 
   useEffect(() => {
-    if (loaded) return;
+    if (!embeddable || !settled || loaded) return;
     const id = window.setTimeout(() => setBlocked(true), FRAME_TIMEOUT_MS);
     return () => window.clearTimeout(id);
-  }, [loaded]);
+  }, [embeddable, settled, loaded]);
 
   return (
-    <div
-      className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6"
-      data-website-preview
-    >
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={FADE}
-        onClick={onClose}
-        className="absolute inset-0 bg-ink/35 backdrop-blur-[2px]"
-      />
+    <>
+      {/* Browser-chrome header: who you're looking at, and the way out. */}
+      <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-3 sm:px-4">
+        {/* eslint-disable-next-line @next/next/no-img-element -- third-party
+            favicon host; not worth a remotePatterns entry for a 20px icon. */}
+        <img
+          src={faviconFor(siteUrl)}
+          alt=""
+          width={20}
+          height={20}
+          className="size-5 shrink-0 rounded-[0.25rem]"
+        />
+        <div className="flex min-w-0 flex-1 items-baseline gap-2">
+          <Dialog.Title className="truncate text-sm font-medium tracking-tight text-ink">
+            {name}
+          </Dialog.Title>
+          <span className="hidden truncate text-[0.75rem] tracking-tight text-ink-2 sm:block">
+            {host}
+          </span>
+        </div>
 
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-label={`${name} preview`}
-        initial={{ opacity: 0, scale: 0.97, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.98, y: 6 }}
-        transition={PANEL_IN}
-        className={cn(
-          "relative flex h-full max-h-[52rem] w-full max-w-[78rem] flex-col overflow-hidden",
-          "rounded-2xl border border-line-strong bg-panel",
-          "shadow-[0_0_0_1px_rgba(16,24,40,0.04),0_24px_48px_-12px_rgba(16,24,40,0.24)]",
-        )}
-      >
-        {/* Browser-chrome header: who you're looking at, and the way out. */}
-        <header className="flex h-14 shrink-0 items-center gap-2.5 border-b border-line px-3 sm:px-4">
-          {/* eslint-disable-next-line @next/next/no-img-element -- third-party
-              favicon host; not worth a remotePatterns entry for a 20px icon. */}
+        <a
+          href={siteUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+          className={cn(
+            "flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-[0.8125rem] font-medium tracking-tight text-white",
+            "transition-[background-color,scale] duration-150 ease-out",
+            "hover:bg-[oklch(0.31_0.005_258)] active:scale-[0.96] motion-reduce:active:scale-100",
+            FOCUS,
+          )}
+        >
+          Open Site
+          <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden />
+        </a>
+
+        <Dialog.Close
+          ref={closeRef}
+          aria-label="Close preview"
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] text-ink-2",
+            "transition-[background-color,color,scale] duration-150 ease-out",
+            "hover:bg-chip hover:text-ink active:scale-[0.96] motion-reduce:active:scale-100",
+            FOCUS,
+          )}
+        >
+          <X className="size-[1.125rem]" strokeWidth={1.8} />
+        </Dialog.Close>
+      </header>
+
+      <div className="relative min-h-0 flex-1 bg-canvas">
+        {/* A skeleton, not `post.thumbnail`: that screenshot is of the
+            design the post came from, not of this site, so using it here
+            showed the viewer an unrelated page while the frame loaded. */}
+        {!embeddable && post.siteShot ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a local file.
           <img
-            src={faviconFor(siteUrl)}
-            alt=""
-            width={20}
-            height={20}
-            className="size-5 shrink-0 rounded-[0.25rem]"
+            src={post.siteShot}
+            alt={`${name} home page`}
+            className="absolute inset-0 size-full object-contain object-top"
           />
-          <div className="flex min-w-0 flex-1 items-baseline gap-2">
-            <span className="truncate text-sm font-medium tracking-tight text-ink">
-              {name}
-            </span>
-            <span className="hidden truncate text-[0.75rem] tracking-tight text-ink-2 sm:block">
-              {host}
-            </span>
-          </div>
+        ) : !loaded ? (
+          <div
+            className="absolute inset-0 animate-pulse bg-skel motion-reduce:animate-none"
+            aria-hidden
+          />
+        ) : null}
 
-          <a
-            href={siteUrl}
-            target="_blank"
-            rel="noreferrer noopener"
-            className={cn(
-              "flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 text-[0.8125rem] font-medium tracking-tight text-white",
-              "transition-[background-color,transform] duration-150 ease-out",
-              "hover:bg-[oklch(0.31_0.005_258)] active:scale-[0.96] motion-reduce:active:scale-100",
-              FOCUS,
-            )}
-          >
-            Open Site
-            <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden />
-          </a>
-
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label="Close preview"
-            className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-[0.625rem] text-ink-2",
-              "transition-[background-color,color,transform] duration-150 ease-out",
-              "hover:bg-chip hover:text-ink active:scale-[0.96] motion-reduce:active:scale-100",
-              FOCUS,
-            )}
-          >
-            <X className="size-[1.125rem]" strokeWidth={1.8} />
-          </button>
-        </header>
-
-        <div className="relative min-h-0 flex-1 bg-canvas">
-          {/* A skeleton, not `post.thumbnail`: that screenshot is of the
-              design the post came from, not of this site, so using it here
-              showed the viewer an unrelated page while the frame loaded. */}
-          {!loaded ? (
-            <div
-              className="absolute inset-0 animate-pulse bg-skel motion-reduce:animate-none"
-              aria-hidden
-            />
-          ) : null}
-
+        {embeddable && settled ? (
           <iframe
             src={siteUrl}
             title={`${name} preview`}
@@ -203,11 +203,13 @@ function PreviewBody({
               loaded ? "opacity-100" : "opacity-0",
             )}
           />
+        ) : null}
 
-          {blocked && !loaded ? <FrameBlocked siteUrl={siteUrl} /> : null}
-        </div>
-      </motion.div>
-    </div>
+        {!embeddable || (blocked && !loaded) ? (
+          <FrameBlocked siteUrl={siteUrl} />
+        ) : null}
+      </div>
+    </>
   );
 }
 
@@ -228,9 +230,10 @@ function FrameBlocked({ siteUrl }: { siteUrl: string }) {
       >
         <p className="min-w-0 flex-1 text-[0.8125rem] leading-snug tracking-tight text-ink-2">
           <span className="font-medium text-ink">
-            {siteHost(siteUrl)} won&rsquo;t load in a frame.
+            {siteHost(siteUrl)}{" "}
+            won&rsquo;t load in a frame.
           </span>{" "}
-          It blocks embedding, so there is nothing to show here.
+          It blocks embedding, so visit it to see it live.
         </p>
         <a
           href={siteUrl}
@@ -238,7 +241,7 @@ function FrameBlocked({ siteUrl }: { siteUrl: string }) {
           rel="noreferrer noopener"
           className={cn(
             "flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3 text-[0.75rem] font-medium tracking-tight text-white",
-            "transition-[background-color,transform] duration-150 ease-out",
+            "transition-[background-color,scale] duration-150 ease-out",
             "hover:bg-[oklch(0.31_0.005_258)] active:scale-[0.96] motion-reduce:active:scale-100",
             FOCUS,
           )}

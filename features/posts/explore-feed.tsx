@@ -26,6 +26,7 @@ import { loadFeedPageAction } from "./feed-actions";
 import { runSearchAction } from "./search-actions";
 import { SearchPalette } from "./search-command";
 import { WebsiteCard } from "./website-card";
+import { WEBSITE_CATEGORIES } from "./website-categories";
 import { WebsitePreview } from "./website-preview";
 import {
   SIDEBAR_WIDTH,
@@ -292,8 +293,8 @@ export function ExploreFeed({
   // Warm every category for the current view/order after idle so first clicks
   // are cache hits.
   useEffect(() => {
-    const slugs =
-      surface === "websites" ? ["all"] : ["all", ...categories.map((c) => c.slug)];
+    const chips = surface === "websites" ? WEBSITE_CATEGORIES : categories;
+    const slugs = ["all", ...chips.map((c) => c.slug)];
     let cancelled = false;
     let cursor = 0;
     let timeout = 0;
@@ -423,19 +424,18 @@ export function ExploreFeed({
               through it on scroll. */}
           <div className="sticky top-0 z-30 shrink-0 bg-canvas">
             <div className="flex items-center gap-3 px-2.5 pb-3 pt-3 sm:gap-5 sm:px-3.5 sm:pb-3.5 sm:pt-5">
-              {/* Categories describe designs. A website entry is a URL, not a
-                  tagged image, so the rail would filter nothing. */}
-              {surface === "designs" ? (
-                <PillRail
-                  categories={categories}
-                  active={active}
-                  onSelect={selectCategory}
-                  onPrefetch={prefetchCategory}
-                  className="min-w-0 flex-1"
-                />
-              ) : (
-                <div className="min-w-0 flex-1" />
-              )}
+              {/* Each surface has its own chips; `key` drops the other one's
+                  scroll position. */}
+              <PillRail
+                key={surface}
+                categories={
+                  surface === "websites" ? WEBSITE_CATEGORIES : categories
+                }
+                active={active}
+                onSelect={selectCategory}
+                onPrefetch={prefetchCategory}
+                className="min-w-0 flex-1"
+              />
               <div className="flex shrink-0 items-center gap-2">{controls}</div>
             </div>
           </div>
@@ -1114,7 +1114,7 @@ function PillRail({
   onPrefetch,
   className,
 }: {
-  categories: Category[];
+  categories: readonly Pick<Category, "slug" | "name">[];
   active: string;
   onSelect: (slug: string) => void;
   onPrefetch?: (slug: string) => void;
