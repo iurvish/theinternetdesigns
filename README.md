@@ -10,6 +10,7 @@ Browse landing pages, interfaces, micro-interactions, product design, typography
 
 - **Explore feed** — masonry grid of curated design posts with infinite scroll
 - **Categories** — Interfaces, Landing pages, Mobile apps, Dashboards, Interactions, Product, Typography, 3D, Brand, Logo, Illustration
+- **App Screens** — mobile app screens, flows and UI elements, app by app
 - **Creators** — browse work by designer / account
 - **Search** — find posts by keyword or color palette
 - **Media** — images and videos served from Cloudflare R2
@@ -31,7 +32,7 @@ Publishing and tagging live in a separate admin app.
 ### Prerequisites
 
 - Node.js 20+ (or [Bun](https://bun.sh))
-- A Postgres database (this project uses Supabase Postgres)
+- A Postgres database (this project uses Neon Postgres)
 - A Cloudflare R2 bucket (optional for local browse-only)
 
 ### Setup

@@ -1,0 +1,2291 @@
+{
+ "slug": "atoms",
+ "platform": "Android",
+ "version": "3.3.6",
+ "captured": "2026-12-25",
+ "sections": [
+  {
+   "slug": "onboarding",
+   "name": "Onboarding",
+   "what": "Introduces the press-and-hold gesture, then lets you start as a guest or with an account."
+  },
+  {
+   "slug": "create-a-habit",
+   "name": "Create a habit",
+   "what": "Builds a habit as one sentence, \"I will…, so that I can become…\", then sets days, goal, time and reminder."
+  },
+  {
+   "slug": "home-and-check-in",
+   "name": "Home and check-in",
+   "what": "Shows today's habits and records them."
+  },
+  {
+   "slug": "replace-a-bad-habit",
+   "name": "Replace a bad habit",
+   "what": "Uses the same sentence to define a better habit in place of an unwanted one."
+  },
+  {
+   "slug": "habit-details",
+   "name": "Habit details",
+   "what": "Shows repetitions, streaks and milestones, and lets you edit, snooze, retire or delete a habit."
+  },
+  {
+   "slug": "reflection",
+   "name": "Reflection",
+   "what": "Asks how confident you feel about a habit, or whether you are becoming the person you described."
+  },
+  {
+   "slug": "progress",
+   "name": "Progress",
+   "what": "Adds up repetitions, streaks and reflections, with a share card."
+  },
+  {
+   "slug": "milestones",
+   "name": "Milestones",
+   "what": "Shows badges for repetitions and streaks."
+  },
+  {
+   "slug": "mindset",
+   "name": "Mindset",
+   "what": "Daily lessons and articles by James Clear, which can be saved."
+  },
+  {
+   "slug": "focus",
+   "name": "Focus",
+   "what": "A focus timer that can log a habit when it ends, with optional music."
+  },
+  {
+   "slug": "tutorials",
+   "name": "Tutorials",
+   "what": "Offers a guided tour the first time you open each area."
+  },
+  {
+   "slug": "account-and-profile",
+   "name": "Account and profile",
+   "what": "Guest profile, account setup, profile editing, support links and log out."
+  },
+  {
+   "slug": "accountability-partner",
+   "name": "Accountability partner",
+   "what": "Invites one person by email to follow your progress, or accepts an invite code."
+  },
+  {
+   "slug": "plans",
+   "name": "Plans",
+   "what": "Compares Free (1 habit) with Pro (6 habits, lessons and articles)."
+  },
+  {
+   "slug": "settings",
+   "name": "Settings",
+   "what": "Reminders, Hall of Fame and connecting to the web app."
+  }
+ ],
+ "screens": [
+  {
+   "id": "onboarding-01-press-and-hold-to-start-default",
+   "name": "Press and hold to start",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Habit pebble"
+   ],
+   "text": "Atoms. · Press and hold the habit pebble below to get started · I will · Take action · so that I can become · The type of person I want to be · PRESS AND HOLD TO GET STARTED"
+  },
+  {
+   "id": "onboarding-02-pebble-filling-loading",
+   "name": "Pebble filling",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Habit pebble"
+   ],
+   "text": ""
+  },
+  {
+   "id": "onboarding-03-pebble-expanding-success",
+   "name": "Pebble expanding",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Habit pebble"
+   ],
+   "text": ""
+  },
+  {
+   "id": "onboarding-04-welcome-default",
+   "name": "Welcome",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Carousel",
+    "Button"
+   ],
+   "text": "Check in your habits. Track and share your progress. · Create first habit · Continue with an account"
+  },
+  {
+   "id": "onboarding-05-continue-with-an-account-default",
+   "name": "Continue with an account",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text link",
+    "Button"
+   ],
+   "text": "Continue with an account · By pressing accept below you agree to our Terms and Conditions. You can find out more about how we use your data in our Privacy Policy. · Accept and Continue"
+  },
+  {
+   "id": "onboarding-06-starting-as-a-guest-loading",
+   "name": "Starting as a guest",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Carousel",
+    "Loader"
+   ],
+   "text": ""
+  },
+  {
+   "id": "create-a-habit-01-first-habit-intro-default",
+   "name": "First habit intro",
+   "section": "create-a-habit",
+   "pattern": "Create",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Habit pebble",
+    "Icon button"
+   ],
+   "text": "Let's get your first habit set up · An atomic habit is a small, easy change that helps you get powerful results. · I will · [habit], [at time/location] · so that I can become · [the type of person I want to be] · PRESS AND HOLD TO START CREATING YOUR FIRST HABIT"
+  },
+  {
+   "id": "create-a-habit-02-intro-pebble-filling-loading",
+   "name": "Intro pebble filling",
+   "section": "create-a-habit",
+   "pattern": "Create",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Habit pebble"
+   ],
+   "text": ""
+  },
+  {
+   "id": "create-a-habit-03-guide-1-define-your-habit-default",
+   "name": "Guide 1 Define your habit",
+   "section": "create-a-habit",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Card",
+    "Step counter",
+    "Button"
+   ],
+   "text": "HOW TO CREATE A HABIT · 1/3 · 01 · Define your habit · An atomic habit is a regular practice that is small and easy to do, and can make a remarkable difference in your life. · I will meditate for 5 mins, when I wake up so that I can become a mindful person · Skip · Next"
+  },
+  {
+   "id": "create-a-habit-04-guide-2-get-specific-default",
+   "name": "Guide 2 Get specific",
+   "section": "create-a-habit",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Card",
+    "Step counter",
+    "Button"
+   ],
+   "text": "HOW TO CREATE A HABIT · 2/3 · 02 · Get specific · Setting an exact time and place means not waiting around for inspiration to strike. · I will meditate for 5 mins, when I wake up so that I can become a mindful person · Skip · Next"
+  },
+  {
+   "id": "create-a-habit-05-guide-3-ground-it-in-an-identity-default",
+   "name": "Guide 3 Ground it in an identity",
+   "section": "create-a-habit",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Card",
+    "Step counter",
+    "Button"
+   ],
+   "text": "HOW TO CREATE A HABIT · 3/3 · 03 · Ground it in an identity · The ultimate form of motivation is when a habit becomes part of who you are. · I will meditate for 5 mins, when I wake up so that I can become a mindful person · Get Started"
+  },
+  {
+   "id": "create-a-habit-06-new-habit-loading-loading",
+   "name": "New habit loading",
+   "section": "create-a-habit",
+   "pattern": "Create",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Loader"
+   ],
+   "text": "NEW HABIT · I will habit, time/location so that I can become type of person I want to be · The best habits are made up of an action, a time and place, and — most importantly — an identity. · Define your habit"
+  },
+  {
+   "id": "create-a-habit-07-new-habit-sentence-empty",
+   "name": "New habit sentence",
+   "section": "create-a-habit",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Tip card",
+    "Button"
+   ],
+   "text": "NEW HABIT · I will habit, time/location so that I can become type of person I want to be · The best habits are made up of an action, a time and place, and — most importantly — an identity. · Define your habit"
+  },
+  {
+   "id": "create-a-habit-08-define-your-habit-empty",
+   "name": "Define your habit",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field"
+   ],
+   "text": "DEFINE YOUR HABIT · I will habit, time/location so that I can become type of person I want to be · What's 1% better than your current behavior? · Select from below or type your own · put on my running shoes · take a deep breath · meditate for 5 mins · eat one bite of spinach · write one sentence · text one friend · go for a 10 min walk · read 20 pages · pray · habit"
+  },
+  {
+   "id": "create-a-habit-09-how-to-create-an-atomic-habit-default",
+   "name": "How to create an Atomic Habit",
+   "section": "create-a-habit",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Card",
+    "Accordion",
+    "Pager"
+   ],
+   "text": "How to create an Atomic Habit · I will meditate for 5 mins, when I wake up so that I can become a mindful person · Different example · 01 · Define your habit · An atomic habit is a regular practice that is small and easy to do, and can make a remarkable difference in your life. · THOUGHT STARTERS · Build a Gateway Habit to start · Use the Two-Minute Rule to downsize"
+  },
+  {
+   "id": "create-a-habit-10-get-specific-empty",
+   "name": "Get specific",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "GET SPECIFIC · I will meditate for 5 mins, time/location so that I can become type of person I want to be · Is this habit attached to something you already do? · Select from below or type your own · every day at 8am · every weekday lunch hour · after i eat breakfast · in the bathroom · when i wake up · time/location"
+  },
+  {
+   "id": "create-a-habit-11-ground-it-in-an-identity-empty",
+   "name": "Ground it in an identity",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "GROUND IT IN AN IDENTITY · I will meditate for 5 mins, time/location so that I can become type of person I want to be · The goal is not to run a marathon, the goal is to become a runner. · Select from below or type your own · an active person · a mindful person · a person who is wise with money · a dedicated musician · a gardener · type of person I want to be"
+  },
+  {
+   "id": "create-a-habit-12-habit-and-time-chosen-filled",
+   "name": "Habit and time chosen",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": ""
+  },
+  {
+   "id": "create-a-habit-13-identity-chosen-filled",
+   "name": "Identity chosen",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "GROUND IT IN AN IDENTITY · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · The goal is not to learn an instrument, the goal is to become a musician. · Select from below or type your own · an active person · a mindful person · a person who is wise with money · a dedicated musician · a gardener"
+  },
+  {
+   "id": "create-a-habit-14-finished-sentence-filled",
+   "name": "Finished sentence",
+   "section": "create-a-habit",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Tip card",
+    "Button"
+   ],
+   "text": "NEW HABIT · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · You did it! Review if this habit feels exciting and easy to stick with. · Continue"
+  },
+  {
+   "id": "create-a-habit-15-habit-settings-empty",
+   "name": "Habit settings",
+   "section": "create-a-habit",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Day picker",
+    "Text field",
+    "Select",
+    "Switch",
+    "Button"
+   ],
+   "text": "HABIT SETTINGS · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Repeat · Choose at least 1 day · S · M · T · W · F · Daily goal · 1 · time · Habit time · 06:14 PM · + · Add · Send reminder · At time of habit · Create habit"
+  },
+  {
+   "id": "create-a-habit-16-unit-picker-default",
+   "name": "Unit picker",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Wheel picker",
+    "Button"
+   ],
+   "text": "Select units · times · steps · mg · Confirm · Cancel"
+  },
+  {
+   "id": "create-a-habit-17-habit-time-default",
+   "name": "Habit time",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Clock picker",
+    "Button"
+   ],
+   "text": "Habit time · 06 · 14 · PM · AM · Confirm · Remove"
+  },
+  {
+   "id": "create-a-habit-18-reminder-timing-default",
+   "name": "Reminder timing",
+   "section": "create-a-habit",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "HABIT SETTINGS · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Repeat · Choose at least 1 day · S · M · T · W · F · Daily goal · 1 · time · Habit time · 06:14 PM · + · Add · Send reminder · At time of habit · 5 minutes before · 10 minutes before · 15 minutes before · 30 minutes before · Create habit"
+  },
+  {
+   "id": "create-a-habit-19-habit-time-set-filled",
+   "name": "Habit time set",
+   "section": "create-a-habit",
+   "pattern": "Picker",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Clock picker",
+    "Button"
+   ],
+   "text": "Habit time · 08 · 00 · AM · PM · Confirm · Remove"
+  },
+  {
+   "id": "create-a-habit-20-habit-settings-filled-filled",
+   "name": "Habit settings filled",
+   "section": "create-a-habit",
+   "pattern": "Form",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Day picker",
+    "Text field",
+    "Select",
+    "Switch",
+    "Button"
+   ],
+   "text": "HABIT SETTINGS · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Repeat · Daily · S · M · T · W · F · Daily goal · 1 · time · Habit time · 08:00 AM · + · Add · Send reminder · At time of habit · Create habit"
+  },
+  {
+   "id": "create-a-habit-21-notification-primer-default",
+   "name": "Notification primer",
+   "section": "create-a-habit",
+   "pattern": "Permission",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Notification preview",
+    "Button"
+   ],
+   "text": "Allow notifications · Get reminders to do your habits and support for sticking with them. Keep track of your focus mode through notifications · ATOMS. · Time to Meditate · You're 2 minutes away from putting your day on a completely different trajectory · 14:45 · Maybe later"
+  },
+  {
+   "id": "create-a-habit-22-reminders-off-warning-default",
+   "name": "Reminders off warning",
+   "section": "create-a-habit",
+   "pattern": "Permission",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Button"
+   ],
+   "text": "You won't get reminders · Without notification permission you won’t get the reminders you set up. · Allow · Ok"
+  },
+  {
+   "id": "create-a-habit-23-system-notification-prompt-default",
+   "name": "System notification prompt",
+   "section": "create-a-habit",
+   "pattern": "Permission",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog"
+   ],
+   "text": "Allow Atoms. to send you notifications? · Allow · Don’t allow"
+  },
+  {
+   "id": "create-a-habit-24-saving-habit-loading",
+   "name": "Saving habit",
+   "section": "create-a-habit",
+   "pattern": "Form",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Loader"
+   ],
+   "text": ""
+  },
+  {
+   "id": "home-and-check-in-01-home-without-habits-empty",
+   "name": "Home without habits",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Tip card",
+    "Empty state"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · Completed today’s scheduled habit? · Press & hold the pebble to mark it done for the day or update the day's progress if you have a target. Easy. · Create your first habit · An atomic habit is a small, easy change that helps you get powerful results. · 👋 · Welcome to Atoms. · Habits · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-02-home-with-a-habit-default",
+   "name": "Home with a habit",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Habit pebble",
+    "Tip card"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · Completed today’s scheduled habit? · Press & hold the pebble to mark it done for the day or update the day's progress if you have a target. Easy. · Meditate for 5 mins · I want to become · A mindful person · 0 · 👋 · Welcome to Atoms. · Habits · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-03-press-and-hold-check-in-loading",
+   "name": "Press and hold check-in",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Habit pebble",
+    "Week strip"
+   ],
+   "text": ""
+  },
+  {
+   "id": "home-and-check-in-04-habit-completed-success",
+   "name": "Habit completed",
+   "section": "home-and-check-in",
+   "pattern": "Celebration",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Badge",
+    "Week strip",
+    "Button"
+   ],
+   "text": "Habit completed! · 1 · 1st Step to Greatness! · Congrats! You have earned 1 Rep Milestone · 0 · Sat · Sun · Mon · Tue · Wed · Thu · Fri · View habit details · Back to home"
+  },
+  {
+   "id": "home-and-check-in-05-home-with-a-completed-habit-success",
+   "name": "Home with a completed habit",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Habit pebble",
+    "Undo button"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · Completed today’s scheduled habit? · Press & hold the pebble to mark it done for the day or update the day's progress if you have a target. Easy. · Meditate for 5 mins · I want to become · A mindful person · 1 · 👋 · Welcome to Atoms. · Habits · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-06-your-habits-panel-default",
+   "name": "Your habits panel",
+   "section": "home-and-check-in",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu",
+    "Card",
+    "Icon button"
+   ],
+   "text": "Close · Create a habit · Start a new habit that will have remarkable results. · Replace a bad habit · Redirect your time and energy towards a good habit instead. · Your Habits · 1 · meditate for 5 mins · I will meditate for 5 mins, every day at 8am so that I can become a mindful person"
+  },
+  {
+   "id": "home-and-check-in-07-home-with-a-daily-goal-default",
+   "name": "Home with a daily goal",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Habit pebble",
+    "Stepper"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · Read one page · 3 times/day · I want to become · A reader · 0 · 0 times · Meditate for 5 mins · 1 · 👋 · Welcome to Atoms. · Habits · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-08-daily-goal-in-progress-filled",
+   "name": "Daily goal in progress",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Habit pebble",
+    "Stepper",
+    "Progress ring"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · Read one page · 3 times/day · I want to become · A reader · 0 · 1 time · Meditate for 5 mins · 1 · 👋 · Welcome to Atoms. · Habits · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-09-compact-view-filled",
+   "name": "Compact view",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Card",
+    "Stepper",
+    "Switch"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · 0 · Read one page · 3 times/day · 1 time · 1 · Meditate for 5 mins · 👋 · Welcome to Atoms. · Habits · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "home-and-check-in-10-daily-goal-completed-success",
+   "name": "Daily goal completed",
+   "section": "home-and-check-in",
+   "pattern": "Celebration",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Badge",
+    "Week strip",
+    "Button"
+   ],
+   "text": "Habit completed! · 1 · 1st Step to Greatness! · Congrats! You have earned 1 Rep Milestone · 0 · Sat · Sun · Mon · Tue · Wed · Thu · Fri · View habit details · Back to home"
+  },
+  {
+   "id": "home-and-check-in-11-compact-view-all-done-success",
+   "name": "Compact view all done",
+   "section": "home-and-check-in",
+   "pattern": "Home",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Week strip",
+    "Card",
+    "Undo button"
+   ],
+   "text": "Sat · 19 · Sun · 20 · Mon · 21 · Tue · 22 · Wed · 23 · Thu · 24 · Today · 25 · Compact View · 1 · Meditate for 5 mins · Read one page · 3 times · 👋 · Welcome to Atoms. · Habits · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "replace-a-bad-habit-01-replace-a-bad-habit-empty",
+   "name": "Replace a bad habit",
+   "section": "replace-a-bad-habit",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Tip card",
+    "Button"
+   ],
+   "text": "REPLACE A BAD HABIT · I will habit, time/location so that I can become type of person I'd rather be · The best habits are made up of an action, a time and place, and — most importantly — an identity. · Define your habit"
+  },
+  {
+   "id": "replace-a-bad-habit-02-define-the-new-habit-empty",
+   "name": "Define the new habit",
+   "section": "replace-a-bad-habit",
+   "pattern": "Picker",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "DEFINE YOUR HABIT · I will habit, time/location so that I can become type of person I'd rather be · What's the two-minute version of what you want to do? · Select from below or type your own · put on my running shoes · take a deep breath · meditate for 5 mins · eat one bite of spinach · habit"
+  },
+  {
+   "id": "replace-a-bad-habit-03-typed-habit-filled",
+   "name": "Typed habit",
+   "section": "replace-a-bad-habit",
+   "pattern": "Picker",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Chips",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "DEFINE YOUR HABIT · I will read one page, time/location so that I can become type of person I'd rather be · What's the two-minute version of what you want to do? · Select from below or type your own · put on my running shoes · take a deep breath · meditate for 5 mins · eat one bite of spinach · write one sentence · read one page"
+  },
+  {
+   "id": "replace-a-bad-habit-04-replacement-sentence-filled",
+   "name": "Replacement sentence",
+   "section": "replace-a-bad-habit",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sentence form",
+    "Tip card",
+    "Button"
+   ],
+   "text": "REPLACE A BAD HABIT · I will read one page, after i eat breakfast so that I can become a reader · You did it! Review if this habit feels exciting and easy to stick with. · Continue"
+  },
+  {
+   "id": "replace-a-bad-habit-05-daily-goal-entry-filled",
+   "name": "Daily goal entry",
+   "section": "replace-a-bad-habit",
+   "pattern": "Form",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Day picker",
+    "Text field",
+    "Keyboard"
+   ],
+   "text": "HABIT SETTINGS · I will read one page, after i eat breakfast so that I can become a reader · Repeat · Daily · S · M · T · W · F · Daily goal · 3 · times · Habit time · 06:35 PM · + · Add · Create habit"
+  },
+  {
+   "id": "replace-a-bad-habit-06-daily-goal-set-filled",
+   "name": "Daily goal set",
+   "section": "replace-a-bad-habit",
+   "pattern": "Form",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Day picker",
+    "Text field",
+    "Select",
+    "Switch",
+    "Button"
+   ],
+   "text": "HABIT SETTINGS · I will read one page, after i eat breakfast so that I can become a reader · Repeat · Daily · S · M · T · W · F · Daily goal · 3 · times · Habit time · 06:35 PM · + · Add · Send reminder · Create habit"
+  },
+  {
+   "id": "habit-details-01-habit-actions-default",
+   "name": "Habit actions",
+   "section": "habit-details",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Menu"
+   ],
+   "text": "Habit actions · Habit details · Snooze habit · Log habit reflection · Move to Hall of Fame · Edit · Delete"
+  },
+  {
+   "id": "habit-details-02-habit-details-default",
+   "name": "Habit details",
+   "section": "habit-details",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Heatmap",
+    "Icon button"
+   ],
+   "text": "Share · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Daily at 08:00 AM · Total repetitions · Since Dec 25, 2026 · 1 · History · Dec · Jan, 2027 · Feb · S · M · T · W · F · Current schedule · Records & streaks"
+  },
+  {
+   "id": "habit-details-03-records-and-streaks-default",
+   "name": "Records and streaks",
+   "section": "habit-details",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Stat card"
+   ],
+   "text": "Share · Current schedule · Since Dec 25, 2026 · Records & streaks · Completion rate · 100% · Current streak · 1 · How do you feel about your progress towards forming \"Meditate for 5 mins\" habit?"
+  },
+  {
+   "id": "habit-details-04-habit-reflection-and-milestones-default",
+   "name": "Habit reflection and milestones",
+   "section": "habit-details",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Segmented control",
+    "Badge"
+   ],
+   "text": "Share · Recent · All time · Log habit reflection · Milestones · Earned · 1 · 1 Repetition · 3 · 3 Repetitions · 5 · 5 Repetitions · View all"
+  },
+  {
+   "id": "habit-details-05-habit-created-and-partner-default",
+   "name": "Habit created and partner",
+   "section": "habit-details",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Card",
+    "Button"
+   ],
+   "text": "Share · 1 · 1 Repetition · 3 · 3 Repetitions · 5 · 5 Repetitions · View all · Habit created on · Dec 25, 2026 · Accountability partner · You are more likely to stick to your habits if someone else knows about them. · Invite someone · Have an invite from someone? · Accept invite code?"
+  },
+  {
+   "id": "habit-details-06-edit-log-history-default",
+   "name": "Edit log history",
+   "section": "habit-details",
+   "pattern": "Edit",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Calendar",
+    "Button"
+   ],
+   "text": "Tap on any day to add/undo logs · December · 6 · 13 · 20 · 7 · 14 · 21 · 1 · 8 · 15 · 22 · 2 · 9 · 16 · 23 · 3 · 10 · 17 · 24 · 4 · 11 · 18 · 25 · 5 · 12 · 19 · S · M · T · W · F · Done · Edit log history"
+  },
+  {
+   "id": "habit-details-07-cannot-log-before-start-date-error",
+   "name": "Cannot log before start date",
+   "section": "habit-details",
+   "pattern": "Edit",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Calendar",
+    "Toast"
+   ],
+   "text": "Cannot log before the scheduled start date"
+  },
+  {
+   "id": "habit-details-08-snooze-habit-default",
+   "name": "Snooze habit",
+   "section": "habit-details",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Radio buttons",
+    "Button"
+   ],
+   "text": "Snooze your habit · Take a break from the habit and resume your schedule when you're ready. · Snooze until tomorrow · Snooze for a week · Snooze for a month · Snooze until I turn off · Confirm · Cancel"
+  },
+  {
+   "id": "habit-details-09-move-to-hall-of-fame-default",
+   "name": "Move to Hall of Fame",
+   "section": "habit-details",
+   "pattern": "Dialog",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Card",
+    "Button"
+   ],
+   "text": "Ready to add your habit to the Hall of Fame? · The Hall of Fame celebrates the habits you've formed and no longer wish to track, freeing up space for new habits. · Meditate for 5 mins · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Repetitions · 1 · Best streak · Continue · Cancel"
+  },
+  {
+   "id": "habit-details-10-delete-habit-default",
+   "name": "Delete habit",
+   "section": "habit-details",
+   "pattern": "Dialog",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Button"
+   ],
+   "text": "Are you sure you want to permanently delete your habit? · All the data associated with \"meditate for 5 mins\" will also be deleted and cannot be recovered. · Yes, delete permanently · Cancel"
+  },
+  {
+   "id": "habit-details-11-adjust-habit-filled",
+   "name": "Adjust habit",
+   "section": "habit-details",
+   "pattern": "Edit",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Day picker",
+    "Text field",
+    "Select",
+    "Switch",
+    "Button"
+   ],
+   "text": "ADJUST HABIT · It's normal to adjust your habit over time so it works better for you. Don't worry you'll keep your progress.Your new schedule starts tomorrow. · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Repeat · Daily · S · M · T · W · F · Daily goal · 1 · time · Habit time · 08:00 AM · + · Add · Send reminder · Update habit"
+  },
+  {
+   "id": "habit-details-12-sharing-needs-an-account-default",
+   "name": "Sharing needs an account",
+   "section": "habit-details",
+   "pattern": "Login",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text link",
+    "Button"
+   ],
+   "text": "Continue with an account · By pressing accept below you agree to our Terms and Conditions. You can find out more about how we use your data in our Privacy Policy. · Accept and Continue"
+  },
+  {
+   "id": "reflection-01-habit-reflection-default",
+   "name": "Habit reflection",
+   "section": "reflection",
+   "pattern": "Survey",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Emoji scale"
+   ],
+   "text": "Habit Reflection · How do you feel about your progress towards forming \"Meditate for 5 mins\" habit? · VERY CONFIDENT · FAIRLY CONFIDENT · SOMEWHAT CONFIDENT · SLIGHTLY CONFIDENT · NOT CONFIDENT AT ALL · TAP TO SELECT"
+  },
+  {
+   "id": "reflection-02-answer-selected-filled",
+   "name": "Answer selected",
+   "section": "reflection",
+   "pattern": "Survey",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Emoji scale"
+   ],
+   "text": "Habit Reflection · How do you feel about your progress towards forming \"Meditate for 5 mins\" habit? · VERY CONFIDENT · FAIRLY CONFIDENT · SOMEWHAT CONFIDENT · SLIGHTLY CONFIDENT · NOT CONFIDENT AT ALL · TAP TO SELECT"
+  },
+  {
+   "id": "reflection-03-reflection-logged-success",
+   "name": "Reflection logged",
+   "section": "reflection",
+   "pattern": "Survey",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Chart",
+    "Button"
+   ],
+   "text": "Habit Reflection · Congrats! It takes commitment to reflect on your habits. · Remember, every action you take — no matter how small — is a vote for the type of person you wish to become. · Reflections · Last 5 reflections · Done"
+  },
+  {
+   "id": "reflection-04-choose-an-identity-default",
+   "name": "Choose an identity",
+   "section": "reflection",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Choose an Identity to log reflection · Be a mindful person · Be a reader"
+  },
+  {
+   "id": "reflection-05-identity-reflection-default",
+   "name": "Identity reflection",
+   "section": "reflection",
+   "pattern": "Survey",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Choice buttons"
+   ],
+   "text": "Identity reflection · Are you making progress towards becoming a mindful person · YES · NO · TAP ON THE ANSWER"
+  },
+  {
+   "id": "reflection-06-identity-reflection-logged-success",
+   "name": "Identity reflection logged",
+   "section": "reflection",
+   "pattern": "Survey",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Scale",
+    "Button"
+   ],
+   "text": "Identity reflection · Congrats! It takes commitment to reflect on your habits. · Remember, every action you take — no matter how small — is a vote for the type of person you wish to become. · You don’t have enough reflections yet · NO · YES · Back to progress"
+  },
+  {
+   "id": "progress-01-progress-without-habits-empty",
+   "name": "Progress without habits",
+   "section": "progress",
+   "pattern": "Dashboard",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Stat card",
+    "Button"
+   ],
+   "text": "Habit progress · Why don’t you create your first habit to start tracking your progress? · Create first habit · Progress · Milestones · Total repetitions · Share · 0 · See how many votes you cast for the type of person you wish to become · Identity reflection · Are you making progress towards your identities? · Home · 1 · Mindset · Focus"
+  },
+  {
+   "id": "progress-02-total-repetitions-default",
+   "name": "Total repetitions",
+   "section": "progress",
+   "pattern": "Dashboard",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Stat card",
+    "Chart"
+   ],
+   "text": "Habit progress · Great work! Every action you take is a vote for the type of person you wish to become. · Progress · Milestones · Total repetitions · Share · 2 · I’ve cast 2 votes towards becoming a better me. · 1 · Meditate for 5 mins · Read one page · Home · Mindset · Focus"
+  },
+  {
+   "id": "progress-03-identity-reflection-card-default",
+   "name": "Identity reflection card",
+   "section": "progress",
+   "pattern": "Dashboard",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Stat card",
+    "Scale",
+    "Button"
+   ],
+   "text": "1 · Meditate for 5 mins · Read one page · Identity reflection · Share · Are you making progress towards your identities? · Last 5 Reflections · You don’t have enough reflections yet · NO · YES · Log identity reflection · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "progress-04-streaks-default",
+   "name": "Streaks",
+   "section": "progress",
+   "pattern": "Dashboard",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Stat card",
+    "Badge"
+   ],
+   "text": "NO · YES · Log identity reflection · Streaks · Share · 1 · My best streak is 1 day on meditate for 5 mins · 1 day in a row! · Meditate for 5 mins · Read one page · Reflection · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "progress-05-reflection-and-partner-cards-default",
+   "name": "Reflection and partner cards",
+   "section": "progress",
+   "pattern": "Dashboard",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Card",
+    "Button"
+   ],
+   "text": "Read one page · Reflection · Share · How do you feel about your progress towards forming your habits? · You don’t have enough reflections yet · Log habit reflection · Accountability partner · You are more likely to stick to your habits if someone else knows about them. · Invite someone · Have an invite from someone? · Accept invite code? · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "progress-06-share-progress-default",
+   "name": "Share progress",
+   "section": "progress",
+   "pattern": "Share",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Share card"
+   ],
+   "text": "Share progress · Sample's habit repetitions · SU · The official Atomic Habits app · Default Print Service · Drive · Maps · Messages · More"
+  },
+  {
+   "id": "milestones-01-milestones-without-habits-empty",
+   "name": "Milestones without habits",
+   "section": "milestones",
+   "pattern": "Dashboard",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Badge",
+    "Button"
+   ],
+   "text": "Habit progress · Why don’t you create your first habit to start tracking your progress? · Create first habit · Progress · Milestones · Create your first habit to start your progress towards your first milestone · 1 · 1 Repetition · 3 · 3 Repetitions · 5 · 5 Repetitions · View all · Home · Mindset · Focus"
+  },
+  {
+   "id": "milestones-02-all-milestones-default",
+   "name": "All milestones",
+   "section": "milestones",
+   "pattern": "Gallery",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Badge"
+   ],
+   "text": "1 · 1 Repetition · 3 · 3 Repetitions · 5 · 5 Repetitions · 7 · 7 Day Streak · 10 · 10 Repetitions · 14 · 14 Day Streak · 21 · 21 Day Streak · 25 · 25 Repetitions · 50 · 50 Repetitions · 75 · 75 Repetitions · 100 · 100 Repetitions · 150 · 150 Repetitions · 200 · 250 · 300"
+  },
+  {
+   "id": "milestones-03-locked-milestone-default",
+   "name": "Locked milestone",
+   "section": "milestones",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Badge"
+   ],
+   "text": "3 · Earn when habit repeated 3 times"
+  },
+  {
+   "id": "milestones-04-milestones-earned-default",
+   "name": "Milestones earned",
+   "section": "milestones",
+   "pattern": "Dashboard",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Badge",
+    "Button"
+   ],
+   "text": "Habit progress · Great work! Every action you take is a vote for the type of person you wish to become. · Progress · Milestones · Meditate for 5 mins · A mindful person · Share · 1 · 1 Repetition · 3 · 3 Repetitions · 5 · 5 Repetitions · View all · Read one page · A reader · Home · Mindset · Focus"
+  },
+  {
+   "id": "mindset-01-mindset-default",
+   "name": "Mindset",
+   "section": "mindset",
+   "pattern": "Feed",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Card",
+    "Segmented control"
+   ],
+   "text": "Daily Lesson · View all · Lesson 0 · New · Daily Wisdom from James Clear · Welcome to Atoms! · Hi there, I'm James Clear. I'm the founder and creator of Atoms. · Tap to read more · Library · Saved · Atoms 101 · How to Build a New Habit: This is Your Strategy Guide · 10 minutes to read · Identity-Based Habits: How to Actually Stick to Your Goals This Year · Productivity · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "mindset-02-mindset-library-default",
+   "name": "Mindset library",
+   "section": "mindset",
+   "pattern": "Feed",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Card"
+   ],
+   "text": "10 minutes to read · Productivity · View all · What is Your “Average Speed” in Your Life, Your Health, and Your Work? · 5 minutes to read · You Get 25,000 Mornings as an Adult: Here are 8 Ways to Not Waste Them · 7 minutes to read · Self-Improvement · Identity-Based Habits: How to Actually Stick to Your Goals This Year · Why is it So Hard to Stick to Good Habits? · Goal Setting · How to Achieve Your Goals Easily · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "mindset-03-daily-lesson-default",
+   "name": "Daily lesson",
+   "section": "mindset",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Icon button",
+    "Button"
+   ],
+   "text": "Daily Lesson · Lesson 0 · Daily Wisdom from James Clear · Welcome to Atoms! · Hi there, I'm James Clear. I'm the founder and creator of Atoms. · I'm also the author of the best-selling book Atomic Habits, which has sold over 20 million copies worldwide. It is the highest-rated habits book of all-time. And now, these insights have been transformed into a simple, easy-to-use app called Atoms. · Atoms is designed to help you build small habits and make tiny changes that lead to big results. It covers the best ideas I've come across for building good habits, breaking bad ones, and upgrading your mindset. · Share"
+  },
+  {
+   "id": "mindset-04-saved-without-articles-empty",
+   "name": "Saved without articles",
+   "section": "mindset",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Empty state"
+   ],
+   "text": "Daily Lesson · View all · Lesson 0 · Daily Wisdom from James Clear · Welcome to Atoms! · Hi there, I'm James Clear. I'm the founder and creator of Atoms. · Tap to read more · Library · Saved · Save articles to add them here · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "mindset-05-article-default",
+   "name": "Article",
+   "section": "mindset",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Icon button"
+   ],
+   "text": "Share · JC · How to Build a New Habit: This is Your Strategy Guide · James Clear • 10 minutes to read · According to researchers at Duke University, habits account for about 40 percent of our behaviors on any given day. Understanding how to build new habits (and how your current ones work) is essential for making progress in your health, your happiness, and your life in general. · But there can be a lot of information out there and most of it isn’t very simple to digest. To solve this problem and break things down in a very simple manner, I have created this strategy guide for how to build new habits that actually stick. · 1. Start with an incredibly small habit. · Make it so easy you can’t say no. —Leo Babauta"
+  },
+  {
+   "id": "mindset-06-saving-an-article-loading",
+   "name": "Saving an article",
+   "section": "mindset",
+   "pattern": "Detail",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Loader"
+   ],
+   "text": "Share · JC · How to Build a New Habit: This is Your Strategy Guide · James Clear • 10 minutes to read · According to researchers at Duke University, habits account for about 40 percent of our behaviors on any given day. Understanding how to build new habits (and how your current ones work) is essential for making progress in your health, your happiness, and your life in general. · But there can be a lot of information out there and most of it isn’t very simple to digest. To solve this problem and break things down in a very simple manner, I have created this strategy guide for how to build new habits that actually stick. · 1. Start with an incredibly small habit. · Make it so easy you can’t say no. —Leo Babauta"
+  },
+  {
+   "id": "mindset-07-saved-articles-default",
+   "name": "Saved articles",
+   "section": "mindset",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Segmented control",
+    "Card"
+   ],
+   "text": "Daily Lesson · View all · Lesson 0 · Daily Wisdom from James Clear · Welcome to Atoms! · Hi there, I'm James Clear. I'm the founder and creator of Atoms. · Tap to read more · Library · Saved · How to Build a New Habit: This is Your Strategy Guide · 10 minutes to read · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "mindset-08-all-daily-lessons-default",
+   "name": "All daily lessons",
+   "section": "mindset",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Segmented control",
+    "Card"
+   ],
+   "text": "Daily Lessons · Lessons · Favourite · Lesson 0 · Daily Wisdom from James Clear · Welcome to Atoms! · Hi there, I'm James Clear. I'm the founder and creator of Atoms. · Tap to read more"
+  },
+  {
+   "id": "focus-01-focus-timer-default",
+   "name": "Focus timer",
+   "section": "focus",
+   "pattern": "Timer",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Timer",
+    "Button"
+   ],
+   "text": "2 · 5 · : · 0 · Start · Music playback settings · Home · Progress · 1 · Mindset · Focus"
+  },
+  {
+   "id": "focus-02-focus-timer-with-habit-logging-default",
+   "name": "Focus timer with habit logging",
+   "section": "focus",
+   "pattern": "Timer",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Timer",
+    "Switch",
+    "Select"
+   ],
+   "text": "2 · 5 · : · 0 · Start · Music playback settings · Log today's habit after the focus session · Select habit before session · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "focus-03-focus-time-default",
+   "name": "Focus time",
+   "section": "focus",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Wheel picker",
+    "Button"
+   ],
+   "text": "Focus time · 23 · 24 · 25 · 26 · 27 · Min · 00 · 01 · 02 · Sec · Confirm · Cancel"
+  },
+  {
+   "id": "focus-04-choose-a-habit-for-the-session-default",
+   "name": "Choose a habit for the session",
+   "section": "focus",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Select a habit to start focus mode · Meditate for 5 mins · Read one page"
+  },
+  {
+   "id": "focus-05-music-playback-settings-default",
+   "name": "Music playback settings",
+   "section": "focus",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Music playback settings · Connect a media app to Atoms · Easily play music and other media while focusing on your habits. · Spotify · Connect · Atoms Library · Thanks to Pixabay ♥"
+  },
+  {
+   "id": "focus-06-timer-running-default",
+   "name": "Timer running",
+   "section": "focus",
+   "pattern": "Timer",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Timer",
+    "Button"
+   ],
+   "text": "2 · 4 · : · 5 · 7 · Pause · End · Music playback settings · Log today's habit after the focus session · Select habit before session · SU · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "focus-07-timer-paused-default",
+   "name": "Timer paused",
+   "section": "focus",
+   "pattern": "Timer",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Timer",
+    "Button"
+   ],
+   "text": "2 · 4 · : · 5 · Resume · End · Music playback settings · Log today's habit after the focus session · Select habit before session · SU · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "focus-08-focus-session-completed-success",
+   "name": "Focus session completed",
+   "section": "focus",
+   "pattern": "Timer",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Timer",
+    "Button"
+   ],
+   "text": "Focus session completed! · New session · Music playback settings · Log today's habit after the focus session · Select habit before session · SU · Home · Progress · Mindset · Focus"
+  },
+  {
+   "id": "tutorials-01-welcome-tutorial-prompt-default",
+   "name": "Welcome tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": ""
+  },
+  {
+   "id": "tutorials-02-progress-tutorial-prompt-default",
+   "name": "Progress tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "📊 · Tracking progress in Atoms. · See your results. · Start the interactive tutorial and follow the guides to get an overview how to track your progress in Atoms. · Access the tutorial at any time from your Profile screen. · Start interactive tutorial · Skip"
+  },
+  {
+   "id": "tutorials-03-mindset-tutorial-prompt-default",
+   "name": "Mindset tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "🧠 · Train your mind for remarkable results · Get daily content and a library full of knowledge from James Clear. · Start the interactive tutorial and follow the guides to get an overview of the Mindset tab. · Access the tutorial at any time from your Profile screen. · Start interactive tutorial · Skip"
+  },
+  {
+   "id": "tutorials-04-focus-tutorial-prompt-default",
+   "name": "Focus tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "🎧 · Get focused · Use Focus mode to reduce distractions and log your habits automatically. · Start the interactive tutorial and follow the guides to get an overview of Focus mode. · Access the tutorial at any time from your Profile screen. · Start interactive tutorial · Skip"
+  },
+  {
+   "id": "tutorials-05-habit-details-tutorial-prompt-default",
+   "name": "Habit details tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "🔬 · Get into the details · Do more than just track your progress · Start the interactive tutorial and follow the guides to get an overview of what you can manage in habit details. · Access the tutorial at any time from your Profile screen. · Start interactive tutorial · Skip"
+  },
+  {
+   "id": "tutorials-06-account-tutorial-prompt-default",
+   "name": "Account tutorial prompt",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "⚙️ · Manage your account and settings · Start the interactive tutorial and follow the guides to get an overview of how to manage your account. · Access the tutorial at any time from your Profile screen. · Start interactive tutorial · Skip"
+  },
+  {
+   "id": "tutorials-07-interactive-tutorials-default",
+   "name": "Interactive tutorials",
+   "section": "tutorials",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Interactive Tutorials · Select a tutorial · ✅ Home and logging basics · 🔬 Viewing Habit details · 📊 Tracking Progress in Atoms. · 🧠 Training your Mindset · 🎧 Using Focus mode · ⚙️ Managing your account"
+  },
+  {
+   "id": "tutorials-08-tutorial-tip-on-home-default",
+   "name": "Tutorial tip on Home",
+   "section": "tutorials",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tooltip",
+    "Tab bar"
+   ],
+   "text": "Use the Habits tab to see your daily schedule of habits, log them, and add more when you are ready. · Next tip"
+  },
+  {
+   "id": "account-and-profile-01-guest-profile-default",
+   "name": "Guest profile",
+   "section": "account-and-profile",
+   "pattern": "Profile",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Avatar",
+    "Card",
+    "Button"
+   ],
+   "text": "Guest User · 0 active habits • 0 identities · Guest account · Create an account for the best Atoms experience: • Don’t lose your habit progress • Keep your habit progress synced between devices · Continue with an account · Hall of Fame · The Hall of Fame celebrates habits you’ve formed and decided to retire. · No Habits · Accountability partners"
+  },
+  {
+   "id": "account-and-profile-02-guest-account-information-default",
+   "name": "Guest account information",
+   "section": "account-and-profile",
+   "pattern": "Profile",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Card",
+    "List"
+   ],
+   "text": "Guest User · 0 active habits • 0 identities · Accountability partner · You are more likely to stick to your habits if someone else knows about them. · Invite someone · Have an invite from someone? · Accept invite code? · Account information · Email · Account plan · Your trial ends in 28 days · Trial · Connect on web"
+  },
+  {
+   "id": "account-and-profile-03-notifications-and-sounds-default",
+   "name": "Notifications and sounds",
+   "section": "account-and-profile",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Switch"
+   ],
+   "text": "Guest User · 0 active habits • 0 identities · Your trial ends in 28 days · Connect on web · Notifications · Habit reminder · Additional daily reminder · An all-in-one reminder to do your habits every day · App suggestions · Infrequent ideas and nudges to help you stick to your habits · Settings · Play sounds · App Version · Version 3.3.6"
+  },
+  {
+   "id": "account-and-profile-04-support-and-account-actions-default",
+   "name": "Support and account actions",
+   "section": "account-and-profile",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Button"
+   ],
+   "text": "Guest User · 0 active habits • 0 identities · App Version · Version 3.3.6 · 👋 Tutorials · FAQ's · Help and support · Privacy Policy · Terms and Conditions · Continue with an account · Delete account and data"
+  },
+  {
+   "id": "account-and-profile-05-what-s-your-name-empty",
+   "name": "What's your name",
+   "section": "account-and-profile",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Progress bar",
+    "Button"
+   ],
+   "text": "What's your name? · Let us know what you want to be called so we can personalize your app experience. · First Name · Last name · Next"
+  },
+  {
+   "id": "account-and-profile-06-name-entered-filled",
+   "name": "Name entered",
+   "section": "account-and-profile",
+   "pattern": "Form",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Progress bar",
+    "Keyboard"
+   ],
+   "text": "What's your name? · Let us know what you want to be called so we can personalize your app experience. · First Name · Sample · Last name · User · Next"
+  },
+  {
+   "id": "account-and-profile-07-profile-photo-empty",
+   "name": "Profile photo",
+   "section": "account-and-profile",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Avatar",
+    "Progress bar",
+    "Button"
+   ],
+   "text": "Profile photo · You can always add or edit your photo later. · Skip · Create account"
+  },
+  {
+   "id": "account-and-profile-08-creating-account-loading",
+   "name": "Creating account",
+   "section": "account-and-profile",
+   "pattern": "Form",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Loader"
+   ],
+   "text": "Profile photo · You can always add or edit your photo later. · Skip · Create account"
+  },
+  {
+   "id": "account-and-profile-09-signed-in-profile-default",
+   "name": "Signed-in profile",
+   "section": "account-and-profile",
+   "pattern": "Profile",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Avatar",
+    "Card",
+    "Button"
+   ],
+   "text": "SU · Sample User · 2 active habits • 2 identities · Hall of Fame · The Hall of Fame celebrates habits you’ve formed and decided to retire. · No Habits · Accountability partners · Accountability partner · You are more likely to stick to your habits if someone else knows about them. · Invite someone · Have an invite from someone?"
+  },
+  {
+   "id": "account-and-profile-10-signed-in-account-actions-default",
+   "name": "Signed-in account actions",
+   "section": "account-and-profile",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Button"
+   ],
+   "text": "SU · Sample User · 2 active habits • 2 identities · App Version · Version 3.3.6 · 👋 Tutorials · FAQ's · Help and support · Privacy Policy · Terms and Conditions · Log out · Delete account and data"
+  },
+  {
+   "id": "account-and-profile-11-account-email-default",
+   "name": "Account email",
+   "section": "account-and-profile",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field"
+   ],
+   "text": "Email · Your email"
+  },
+  {
+   "id": "account-and-profile-12-edit-profile-filled",
+   "name": "Edit profile",
+   "section": "account-and-profile",
+   "pattern": "Edit",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Avatar",
+    "Text field",
+    "Button"
+   ],
+   "text": "Profile · First Name · Sample · Last name · User · Save"
+  },
+  {
+   "id": "account-and-profile-13-log-out-default",
+   "name": "Log out",
+   "section": "account-and-profile",
+   "pattern": "Dialog",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Button"
+   ],
+   "text": "Logout · Are you sure you want to log out? · Log out · Cancel"
+  },
+  {
+   "id": "accountability-partner-01-how-partners-work-default",
+   "name": "How partners work",
+   "section": "accountability-partner",
+   "pattern": "Guide",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Button"
+   ],
+   "text": "How it works? · Send an invite to someone you know will hold you accountable, like a family member, friend, or that coworker that always encourages you. · Once they have accepted the invite, they can download the app and view your progress. · You won’t be able to see their progress unless they invite you to become their accountability partner. · Next"
+  },
+  {
+   "id": "accountability-partner-02-invite-a-partner-empty",
+   "name": "Invite a partner",
+   "section": "accountability-partner",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Button"
+   ],
+   "text": "Invite Accountability Partner · Accountability partner email · Email address · Message to accountability partner · I’m using Atoms to create and track impactful habits in my life. Will you be my accountability partner? You’ll be able to watch my progress so that I stay motivated! · Send Invite"
+  },
+  {
+   "id": "accountability-partner-03-enter-an-invite-code-empty",
+   "name": "Enter an invite code",
+   "section": "accountability-partner",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Button"
+   ],
+   "text": "Accountability partner · Please enter the invite code below. · Invite code · Accept invite"
+  },
+  {
+   "id": "plans-01-upgrade-options-default",
+   "name": "Upgrade options",
+   "section": "plans",
+   "pattern": "Paywall",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Comparison table",
+    "Plan card",
+    "Button"
+   ],
+   "text": "Upgrade Options · 28 days left of Atoms Trial · Subscribe to the Pro plan anytime or continue using the app for Free after the Trial. You will not be automatically subscribed to Atoms Pro once your Trial has ended. · Free · Pro · Form more habits · Room for more tiny changes · 1 · 6 · Mindset content access · Shift the belief behind the behavior · Daily Lessons · Cultivate a new lifestyle · Accountability Partner · Share your personal quest · Atomic Suggestions · Cues to stick with habits · ₹199.00 Monthly · ₹2,388.00/year • Billed monthly · Subscribe To Pro"
+  },
+  {
+   "id": "plans-02-upgrade-options-end-default",
+   "name": "Upgrade options end",
+   "section": "plans",
+   "pattern": "Paywall",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Comparison table",
+    "Plan card",
+    "Button"
+   ],
+   "text": "Upgrade Options · Free · Pro · Form more habits · Room for more tiny changes · 1 · 6 · Mindset content access · Shift the belief behind the behavior · Daily Lessons · Cultivate a new lifestyle · Accountability Partner · Share your personal quest · Atomic Suggestions · Cues to stick with habits · ₹199.00 Monthly · ₹2,388.00/year • Billed monthly · Subscribe To Pro · Not right now · Restore Purchase · Terms and Conditions • Privacy Policy"
+  },
+  {
+   "id": "settings-01-hall-of-fame-without-habits-empty",
+   "name": "Hall of Fame without habits",
+   "section": "settings",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Empty state"
+   ],
+   "text": "Hall of Fame · No Habits · The Hall of Fame celebrates the habits you've formed and no longer wish to track, freeing up space for new habits. · We'll alert you when a habit is ready for Hall of Fame"
+  },
+  {
+   "id": "settings-02-habit-reminders-default",
+   "name": "Habit reminders",
+   "section": "settings",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Card",
+    "Switch"
+   ],
+   "text": "Habit reminder · Revise notifications for individual habits · meditate for 5 mins · I will meditate for 5 mins, every day at 8am so that I can become a mindful person · Daily at 08:00 AM · At time of habit · read one page · I will read one page, after i eat breakfast so that I can become a reader"
+  },
+  {
+   "id": "settings-03-additional-daily-reminder-default",
+   "name": "Additional daily reminder",
+   "section": "settings",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Radio buttons",
+    "Button"
+   ],
+   "text": "Additional daily reminder · Set an all-in-one reminder to do your habits every day · Off · Morning (8:00 AM) · Evening (5:00 PM) · Save"
+  },
+  {
+   "id": "settings-04-system-camera-prompt-default",
+   "name": "System camera prompt",
+   "section": "settings",
+   "pattern": "Permission",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog"
+   ],
+   "text": "Allow Atoms. to take pictures and record video? · While using the app · Only this time · Don’t allow"
+  },
+  {
+   "id": "settings-05-connect-on-web-default",
+   "name": "Connect on web",
+   "section": "settings",
+   "pattern": "Scanner",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "QR scanner",
+    "Button"
+   ],
+   "text": "Connect on web · Enable camera for Atoms. · Grant camera permissions"
+  }
+ ],
+ "highlights": [
+  "onboarding-01-press-and-hold-to-start-default",
+  "create-a-habit-13-identity-chosen-filled",
+  "create-a-habit-21-notification-primer-default",
+  "home-and-check-in-03-press-and-hold-check-in-loading",
+  "home-and-check-in-04-habit-completed-success",
+  "home-and-check-in-11-compact-view-all-done-success",
+  "habit-details-02-habit-details-default",
+  "reflection-01-habit-reflection-default",
+  "progress-02-total-repetitions-default",
+  "mindset-01-mindset-default",
+  "focus-08-focus-session-completed-success",
+  "plans-01-upgrade-options-default"
+ ],
+ "flows": [
+  {
+   "slug": "start-as-a-guest",
+   "name": "Start as a guest",
+   "steps": [
+    "onboarding-01-press-and-hold-to-start-default",
+    "onboarding-02-pebble-filling-loading",
+    "onboarding-03-pebble-expanding-success",
+    "onboarding-04-welcome-default",
+    "onboarding-06-starting-as-a-guest-loading",
+    "create-a-habit-01-first-habit-intro-default"
+   ]
+  },
+  {
+   "slug": "learn-how-to-write-a-habit",
+   "name": "Learn how to write a habit",
+   "steps": [
+    "create-a-habit-01-first-habit-intro-default",
+    "create-a-habit-02-intro-pebble-filling-loading",
+    "create-a-habit-03-guide-1-define-your-habit-default",
+    "create-a-habit-04-guide-2-get-specific-default",
+    "create-a-habit-05-guide-3-ground-it-in-an-identity-default",
+    "create-a-habit-07-new-habit-sentence-empty"
+   ]
+  },
+  {
+   "slug": "create-a-habit",
+   "name": "Create a habit",
+   "steps": [
+    "create-a-habit-07-new-habit-sentence-empty",
+    "create-a-habit-08-define-your-habit-empty",
+    "create-a-habit-10-get-specific-empty",
+    "create-a-habit-12-habit-and-time-chosen-filled",
+    "create-a-habit-13-identity-chosen-filled",
+    "create-a-habit-14-finished-sentence-filled",
+    "create-a-habit-15-habit-settings-empty",
+    "create-a-habit-19-habit-time-set-filled",
+    "create-a-habit-20-habit-settings-filled-filled",
+    "create-a-habit-21-notification-primer-default",
+    "create-a-habit-22-reminders-off-warning-default",
+    "create-a-habit-24-saving-habit-loading",
+    "home-and-check-in-02-home-with-a-habit-default"
+   ]
+  },
+  {
+   "slug": "check-in-a-habit",
+   "name": "Check in a habit",
+   "steps": [
+    "home-and-check-in-02-home-with-a-habit-default",
+    "home-and-check-in-03-press-and-hold-check-in-loading",
+    "home-and-check-in-04-habit-completed-success",
+    "home-and-check-in-05-home-with-a-completed-habit-success"
+   ]
+  },
+  {
+   "slug": "reach-a-daily-goal",
+   "name": "Reach a daily goal",
+   "steps": [
+    "home-and-check-in-07-home-with-a-daily-goal-default",
+    "home-and-check-in-08-daily-goal-in-progress-filled",
+    "home-and-check-in-09-compact-view-filled",
+    "home-and-check-in-10-daily-goal-completed-success",
+    "home-and-check-in-11-compact-view-all-done-success"
+   ]
+  },
+  {
+   "slug": "replace-a-bad-habit",
+   "name": "Replace a bad habit",
+   "steps": [
+    "home-and-check-in-06-your-habits-panel-default",
+    "replace-a-bad-habit-01-replace-a-bad-habit-empty",
+    "replace-a-bad-habit-02-define-the-new-habit-empty",
+    "replace-a-bad-habit-03-typed-habit-filled",
+    "replace-a-bad-habit-04-replacement-sentence-filled",
+    "replace-a-bad-habit-05-daily-goal-entry-filled",
+    "replace-a-bad-habit-06-daily-goal-set-filled",
+    "home-and-check-in-07-home-with-a-daily-goal-default"
+   ]
+  },
+  {
+   "slug": "reflect-on-a-habit",
+   "name": "Reflect on a habit",
+   "steps": [
+    "habit-details-01-habit-actions-default",
+    "reflection-01-habit-reflection-default",
+    "reflection-02-answer-selected-filled",
+    "reflection-03-reflection-logged-success"
+   ]
+  },
+  {
+   "slug": "reflect-on-an-identity",
+   "name": "Reflect on an identity",
+   "steps": [
+    "progress-03-identity-reflection-card-default",
+    "reflection-04-choose-an-identity-default",
+    "reflection-05-identity-reflection-default",
+    "reflection-06-identity-reflection-logged-success"
+   ]
+  },
+  {
+   "slug": "edit-check-in-history",
+   "name": "Edit check-in history",
+   "steps": [
+    "habit-details-01-habit-actions-default",
+    "habit-details-02-habit-details-default",
+    "habit-details-06-edit-log-history-default",
+    "habit-details-07-cannot-log-before-start-date-error"
+   ]
+  },
+  {
+   "slug": "read-and-save-an-article",
+   "name": "Read and save an article",
+   "steps": [
+    "mindset-01-mindset-default",
+    "mindset-05-article-default",
+    "mindset-06-saving-an-article-loading",
+    "mindset-07-saved-articles-default"
+   ]
+  },
+  {
+   "slug": "run-a-focus-session",
+   "name": "Run a focus session",
+   "steps": [
+    "focus-02-focus-timer-with-habit-logging-default",
+    "focus-03-focus-time-default",
+    "focus-06-timer-running-default",
+    "focus-07-timer-paused-default",
+    "focus-08-focus-session-completed-success"
+   ]
+  },
+  {
+   "slug": "create-an-account",
+   "name": "Create an account",
+   "steps": [
+    "onboarding-05-continue-with-an-account-default",
+    "account-and-profile-05-what-s-your-name-empty",
+    "account-and-profile-06-name-entered-filled",
+    "account-and-profile-07-profile-photo-empty",
+    "account-and-profile-08-creating-account-loading",
+    "account-and-profile-09-signed-in-profile-default"
+   ]
+  },
+  {
+   "slug": "invite-a-partner",
+   "name": "Invite a partner",
+   "steps": [
+    "account-and-profile-09-signed-in-profile-default",
+    "accountability-partner-01-how-partners-work-default",
+    "accountability-partner-02-invite-a-partner-empty"
+   ]
+  },
+  {
+   "slug": "share-progress",
+   "name": "Share progress",
+   "steps": [
+    "progress-02-total-repetitions-default",
+    "progress-06-share-progress-default"
+   ]
+  },
+  {
+   "slug": "see-plans",
+   "name": "See plans",
+   "steps": [
+    "account-and-profile-02-guest-account-information-default",
+    "plans-01-upgrade-options-default",
+    "plans-02-upgrade-options-end-default"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "buttons-primary-and-secondary-buttons",
+   "name": "Primary and secondary buttons",
+   "type": "Buttons",
+   "source": "Welcome",
+   "width": 1000,
+   "height": 310
+  },
+  {
+   "id": "buttons-add-habit-button",
+   "name": "Add habit button",
+   "type": "Buttons",
+   "source": "Home with a habit",
+   "width": 277,
+   "height": 127
+  },
+  {
+   "id": "buttons-snooze-sheet-buttons",
+   "name": "Snooze sheet buttons",
+   "type": "Buttons",
+   "source": "Snooze habit",
+   "width": 990,
+   "height": 300
+  },
+  {
+   "id": "tabs-tab-bar",
+   "name": "Tab bar",
+   "type": "Tabs",
+   "source": "Home with a habit",
+   "width": 1080,
+   "height": 195
+  },
+  {
+   "id": "tabs-segmented-control",
+   "name": "Segmented control",
+   "type": "Tabs",
+   "source": "Total repetitions",
+   "width": 985,
+   "height": 145
+  },
+  {
+   "id": "tabs-week-strip",
+   "name": "Week strip",
+   "type": "Tabs",
+   "source": "Home with a habit",
+   "width": 1080,
+   "height": 145
+  },
+  {
+   "id": "cards-habit-pebble",
+   "name": "Habit pebble",
+   "type": "Cards",
+   "source": "Home with a habit",
+   "width": 995,
+   "height": 1005
+  },
+  {
+   "id": "cards-habit-pebble-done",
+   "name": "Habit pebble done",
+   "type": "Cards",
+   "source": "Home with a completed habit",
+   "width": 995,
+   "height": 1005
+  },
+  {
+   "id": "cards-habit-pebble-with-daily-goal",
+   "name": "Habit pebble with daily goal",
+   "type": "Cards",
+   "source": "Daily goal in progress",
+   "width": 995,
+   "height": 1035
+  },
+  {
+   "id": "cards-compact-habit-in-progress",
+   "name": "Compact habit in progress",
+   "type": "Cards",
+   "source": "Compact view",
+   "width": 985,
+   "height": 445
+  },
+  {
+   "id": "cards-compact-habit-done",
+   "name": "Compact habit done",
+   "type": "Cards",
+   "source": "Compact view",
+   "width": 985,
+   "height": 250
+  },
+  {
+   "id": "cards-daily-lesson-card",
+   "name": "Daily lesson card",
+   "type": "Cards",
+   "source": "Mindset",
+   "width": 985,
+   "height": 650
+  },
+  {
+   "id": "cards-saved-article-card",
+   "name": "Saved article card",
+   "type": "Cards",
+   "source": "Saved articles",
+   "width": 985,
+   "height": 540
+  },
+  {
+   "id": "cards-notification-preview",
+   "name": "Notification preview",
+   "type": "Cards",
+   "source": "Notification primer",
+   "width": 810,
+   "height": 665
+  },
+  {
+   "id": "cards-share-card",
+   "name": "Share card",
+   "type": "Cards",
+   "source": "Share progress",
+   "width": 975,
+   "height": 1095
+  },
+  {
+   "id": "menus-habit-actions",
+   "name": "Habit actions",
+   "type": "Menus",
+   "source": "Habit actions",
+   "width": 1080,
+   "height": 1270
+  },
+  {
+   "id": "menus-reminder-timing",
+   "name": "Reminder timing",
+   "type": "Menus",
+   "source": "Reminder timing",
+   "width": 645,
+   "height": 675
+  },
+  {
+   "id": "menus-your-habits-panel",
+   "name": "Your habits panel",
+   "type": "Menus",
+   "source": "Your habits panel",
+   "width": 1040,
+   "height": 1300
+  },
+  {
+   "id": "lists-reminder-settings",
+   "name": "Reminder settings",
+   "type": "Lists",
+   "source": "Notifications and sounds",
+   "width": 1035,
+   "height": 755
+  },
+  {
+   "id": "lists-plan-comparison",
+   "name": "Plan comparison",
+   "type": "Lists",
+   "source": "Upgrade options",
+   "width": 1035,
+   "height": 800
+  },
+  {
+   "id": "forms-habit-sentence-with-suggestions",
+   "name": "Habit sentence with suggestions",
+   "type": "Forms",
+   "source": "Define your habit",
+   "width": 1080,
+   "height": 1730
+  },
+  {
+   "id": "forms-day-picker",
+   "name": "Day picker",
+   "type": "Forms",
+   "source": "Habit settings filled",
+   "width": 1050,
+   "height": 270
+  },
+  {
+   "id": "forms-daily-goal-and-unit",
+   "name": "Daily goal and unit",
+   "type": "Forms",
+   "source": "Habit settings filled",
+   "width": 1030,
+   "height": 225
+  },
+  {
+   "id": "forms-log-history-calendar",
+   "name": "Log history calendar",
+   "type": "Forms",
+   "source": "Edit log history",
+   "width": 620,
+   "height": 840
+  },
+  {
+   "id": "forms-emoji-confidence-scale",
+   "name": "Emoji confidence scale",
+   "type": "Forms",
+   "source": "Habit reflection",
+   "width": 1080,
+   "height": 1440
+  },
+  {
+   "id": "forms-yes-or-no-choice",
+   "name": "Yes or no choice",
+   "type": "Forms",
+   "source": "Identity reflection",
+   "width": 480,
+   "height": 900
+  },
+  {
+   "id": "dialogs-delete-confirmation",
+   "name": "Delete confirmation",
+   "type": "Dialogs",
+   "source": "Delete habit",
+   "width": 1080,
+   "height": 1165
+  },
+  {
+   "id": "dialogs-tutorial-prompt",
+   "name": "Tutorial prompt",
+   "type": "Dialogs",
+   "source": "Welcome tutorial prompt",
+   "width": 1010,
+   "height": 1540
+  },
+  {
+   "id": "dialogs-clock-picker",
+   "name": "Clock picker",
+   "type": "Dialogs",
+   "source": "Habit time set",
+   "width": 1080,
+   "height": 1695
+  },
+  {
+   "id": "dialogs-focus-time-wheel",
+   "name": "Focus time wheel",
+   "type": "Dialogs",
+   "source": "Focus time",
+   "width": 1080,
+   "height": 1468
+  },
+  {
+   "id": "toasts-cannot-log-before-start-date",
+   "name": "Cannot log before start date",
+   "type": "Toasts",
+   "source": "Cannot log before start date",
+   "width": 1010,
+   "height": 200
+  },
+  {
+   "id": "empty-states-create-your-first-habit",
+   "name": "Create your first habit",
+   "type": "Empty states",
+   "source": "Home without habits",
+   "width": 945,
+   "height": 920
+  },
+  {
+   "id": "empty-states-hall-of-fame-empty",
+   "name": "Hall of Fame empty",
+   "type": "Empty states",
+   "source": "Hall of Fame without habits",
+   "width": 960,
+   "height": 570
+  },
+  {
+   "id": "badges-milestone-earned",
+   "name": "Milestone earned",
+   "type": "Badges",
+   "source": "Habit completed",
+   "width": 560,
+   "height": 560
+  },
+  {
+   "id": "badges-milestone-row",
+   "name": "Milestone row",
+   "type": "Badges",
+   "source": "Milestones earned",
+   "width": 910,
+   "height": 340
+  },
+  {
+   "id": "badges-streak-flames",
+   "name": "Streak flames",
+   "type": "Badges",
+   "source": "Streaks",
+   "width": 810,
+   "height": 520
+  },
+  {
+   "id": "charts-repetition-heatmap",
+   "name": "Repetition heatmap",
+   "type": "Charts",
+   "source": "Habit details",
+   "width": 930,
+   "height": 450
+  },
+  {
+   "id": "charts-repetition-split-bar",
+   "name": "Repetition split bar",
+   "type": "Charts",
+   "source": "Total repetitions",
+   "width": 900,
+   "height": 285
+  },
+  {
+   "id": "timers-focus-timer-running",
+   "name": "Focus timer running",
+   "type": "Timers",
+   "source": "Timer running",
+   "width": 940,
+   "height": 870
+  },
+  {
+   "id": "timers-focus-session-completed",
+   "name": "Focus session completed",
+   "type": "Timers",
+   "source": "Focus session completed",
+   "width": 940,
+   "height": 870
+  },
+  {
+   "id": "tooltips-tutorial-tip",
+   "name": "Tutorial tip",
+   "type": "Tooltips",
+   "source": "Tutorial tip on Home",
+   "width": 1050,
+   "height": 415
+  }
+ ],
+ "motion": [
+  "hold",
+  "checkin"
+ ]
+}
