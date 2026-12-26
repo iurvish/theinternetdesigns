@@ -5,8 +5,8 @@ import { db } from "@/lib/db";
 /**
  * The whole published gallery, held in memory.
  *
- * Why: this is a read-only site of ~650 posts behind a pooled Postgres in
- * ap-south-1. Measured round-trip is 70–180ms, and both search and
+ * Why: this is a read-only site of ~650 posts behind a pooled Postgres that was
+ * in ap-south-1 when this was built. Measured round-trip was 70–180ms, and both search and
  * similar-designs used to chain five to eight of them (plus an LLM hop), so the
  * floor was 1.3–2.5s no matter how good the SQL was. The entire searchable
  * corpus — cards, media, palettes, all four tag vocabularies, and the nearest

@@ -32,6 +32,22 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async headers() {
+    // Files in public/ are revalidated on every view by default, which for a
+    // grid of 100 screens is 100 round trips. A re-import reuses file names, so
+    // they can't be immutable either.
+    return [
+      {
+        source: "/app-shots/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.theinternetdesigns.com" },

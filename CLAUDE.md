@@ -36,7 +36,7 @@ Read-only public gallery. **Publishing and tagging live in a separate admin app*
 
 ### Data flow
 
-Postgres (Supabase, pooled, `prepare: false`) → Drizzle → **`lib/corpus` (in-memory snapshot)** → `features/posts/queries.ts` → server components → client components. R2 holds media; the CDN URL is read from `R2_PUBLIC_URL` at build time into `next.config.ts`.
+Postgres (Neon, pooled, `prepare: false`) → Drizzle → **`lib/corpus` (in-memory snapshot)** → `features/posts/queries.ts` → server components → client components. R2 holds media; the CDN URL is read from `R2_PUBLIC_URL` at build time into `next.config.ts`.
 
 **Reads do not hit the database.** The whole published gallery — ~650 cards, their media, palettes, all four tag vocabularies, and every embedded post's nearest neighbours — is ~2MB, so it is loaded once per server instance and everything is answered from RAM. Feed, search, colour, facets, similar designs and the post detail page are all array work: sub-millisecond, no round-trip, no LLM.
 
@@ -70,7 +70,7 @@ Rules that keep it correct:
 
 - **The snapshot stays plain JSON.** No `Map`, `Set` or `Date` in it — rebuild those in `index.ts`. (`unstable_cache` round-trips values through JSON; storing a `Map` silently flattened it to `{}`, which is how the old alias fast path broke with `index.get is not a function`.)
 - **Published posts only.** The snapshot is the published set, so anything reading it is already filtered. `getPostById` falls back to a direct read so a draft reached by URL still renders.
-- **Freshness is a TTL plus a fingerprint**, not an invalidation. Every 60s a request triggers a ~130-byte `loadVersion()` check (counts + max-timestamps); the ~1.9MB snapshot is only re-fetched when that string changes, and an unchanged check returns the *same object* so the derived index is reused too. New posts appear within ~60s. **Don't drop the version check** — rebuilding on the timer alone is ~78GB of egress a month per instance, which on Supabase's free tier is the difference between ~55MB and blowing the quota in a day.
+- **Freshness is a TTL plus a fingerprint**, not an invalidation. Every 60s a request triggers a ~130-byte `loadVersion()` check (counts + max-timestamps); the ~1.9MB snapshot is only re-fetched when that string changes, and an unchanged check returns the *same object* so the derived index is reused too. New posts appear within ~60s. **Don't drop the version check** — rebuilding on the timer alone is ~78GB of egress a month per instance, which on a free tier's ~5GB allowance is the difference between ~55MB and blowing the quota in days.
 - `instrumentation.ts` starts the build at boot without awaiting it, so the first request usually finds it warm.
 
 ### Jev (TypeSafe AI)
@@ -84,9 +84,9 @@ Search interpretation and the similar-designs rerank used to go through Jev; bot
 - Nothing on the read path uses `unstable_cache` any more; the snapshot singleton is the cache.
 - Module-level `Map`s in client components (`feedPageCache`, `searchResultCache`, `colorResultCache`, `similarCache`, `facetsCache`, `previewCache`) survive remounts within a JS realm. With the server at ~0ms, the server-action round trip is the remaining latency, so caching and prefetching on the client is what makes the lightbox feel instant.
 
-The DB is in `ap-south-1` and round-trips measured 70–180ms from a dev machine, so **round-trips dominate**, not query cost. Anything new that must query per request should be one statement (CTE + `row_number()` + `left join lateral`), but prefer adding to the snapshot.
+The DB is on Neon in `aws-us-east-1`, next to the Vercel functions (`iad1`). Round-trips from a dev machine in India measured ~250ms, so locally **round-trips dominate**, not query cost. The database uses the ICU `en-US` locale (Neon's default is `C.UTF-8`, which sorts text differently); recreate it with the same one. The old Supabase project now only serves the admin app's login (Supabase Auth); don't delete it. Anything new that must query per request should be one statement (CTE + `row_number()` + `left join lateral`), but prefer adding to the snapshot.
 
-Reads no longer scale with traffic — the database sees ~1 tiny query a minute per instance plus a rebuild when content actually changes — so DB cost is a function of publishing rate and instance count, not page views. Images come from R2/CDN and never touch Supabase.
+Reads no longer scale with traffic — the database sees ~1 tiny query a minute per instance plus a rebuild when content actually changes — so DB cost is a function of publishing rate and instance count, not page views. Images come from R2/CDN and never touch the database.
 
 Three measurements worth not rediscovering:
 
@@ -107,7 +107,21 @@ SSR paints `StaticFeedCard` at **four** breakpoints (1 / 2 / 3 / 4 columns, the 
 
 **`view` and `order` are separate axes.** `featured` and `hidden_gems` are *subsets* of the recent order in `lib/corpus/index.ts`, not orderings, so `getRecentPosts` takes `{ view, order }` and an "oldest" collection is just the subset reversed. The sort menu still presents one flat list of four; `splitSort` / `joinSort` in `explore-feed.tsx` map between the two.
 
-The sidebar's nav rows are category shortcuts (`SIDEBAR_NAV` in `components/layout/app-sidebar.tsx`): Designs → `all`, Websites → `landing-page`, App Screenshots → `mobile-apps`. They drive the same `active` state the chips do, so picking one lights the matching chip. **Creators is deliberately inert** — there is no creators surface behind it.
+The sidebar (`SIDEBAR_NAV` in `components/layout/app-sidebar.tsx`) is shared by the feed and `/apps`. Designs and Websites switch the feed's surface in place when `onSelect` is passed, and are links (`/`, `/?surface=websites`) when it isn't, which is how they work from `/apps`. App Screens is always a link. The search field is passed in as `searchRow`, because the two sides search different things. The marker dot (and the tab thumb in `/apps`) moves with `lib/use-travel.ts`, not `layoutId`: Motion tracks those in page coordinates, so in pinned chrome a scroll reset sent it flying in from off-screen. **Creators is deliberately inert** — there is no creators surface behind it. The chip rail is `features/posts/pill-rail.tsx`, also shared.
+
+### App Screens (`app/(gallery)/apps`, `features/apps`)
+
+Mobile app screens, flows and UI elements. **None of it is in the database**: it is generated files plus `features/apps/catalog.ts`, and every page is static.
+
+**The feed and `/apps` share `app/(gallery)/layout.tsx`, which holds the feed's Suspense boundary.** Don't move that boundary into the feed's page: a boundary that arrives with the page shows its skeleton on every visit, blanking the sidebar, instead of keeping the old page up until the new one is ready. The group is separate from `(public)` because that layout is `force-dynamic`.
+
+- **Add or refresh an app** with `node scripts/import-app-library.mjs [slug]` (`APP_LIBRARY` points it at another source folder). It writes `public/app-shots/<slug>/` and `features/apps/data/<slug>.json`. A new app also needs an entry in `catalog.ts` and a square icon at `public/app-shots/icons/<slug>.webp`. `screens`, `flows` and `elements` can't be app slugs; they're routes.
+- **Client components never import `catalog.ts`**, or the whole library lands in the page bundle. Pages read it on the server and pass down what they show. `search-results.tsx` is the one exception, loaded the first time someone searches from `/apps`.
+- **The viewer's state is the address** (`?view=<app>.<id>`, `use-viewer.ts`), so refresh, share and the back gesture work. It reads the query only while the address matches the page's own path: a page renders just before the address changes to it, and without that check a link out of the viewer reopened it on the next page.
+- **It's the design lightbox's twin**: `screen-viewer.tsx` and `post-overlay.tsx` share their motion, backdrop and panel through `features/posts/overlay-parts.tsx`, so restyle there. The morph differs: this one measures the grid picture carrying the item's `data-tile` instead of using `layoutId`, which would also animate every tile whenever a search or filter reorders the grid. The same screen can appear in several flows, so each step has its own `data-tile`.
+- **One number moves the viewer's strip** (`use-filmstrip.ts`): `pos`, the slide in the middle, fractions included. Touch, mouse drag, trackpad and arrow keys all move it, so any can take over from another mid-slide. The address only changes once a new slide is chosen. Trackpads keep sending momentum after the fingers lift; the hook ignores it once the spring has taken over, or one flick would turn several pages.
+- `/app-shots/*` is cached for a day (`next.config.ts`), so a re-import under the same file names can take that long to reach returning visitors.
+- It's about 9 MB of images per app in git. Move them to R2 before the library gets large; `features/apps/paths.ts` is the only place that builds their URLs.
 
 ### Websites (`website-card.tsx`, `website-preview.tsx`)
 

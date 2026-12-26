@@ -21,10 +21,12 @@ import { cn } from "@/lib/utils";
 import { PostOverlay } from "./post-overlay";
 import { FeedMediaNav } from "./media-nav-pill";
 import { GlassSurface } from "./glass";
+import { PillRail } from "./pill-rail";
 import { searchByColorsAction } from "./color-search-action";
 import { loadFeedPageAction } from "./feed-actions";
 import { runSearchAction } from "./search-actions";
-import { SearchPalette } from "./search-command";
+import { SearchPalette, SearchTrigger } from "./search-command";
+import { ColorSearch } from "./color-search";
 import { WebsiteCard } from "./website-card";
 import { WEBSITE_CATEGORIES } from "./website-categories";
 import { WebsitePreview } from "./website-preview";
@@ -71,7 +73,6 @@ const searchResultCache = new Map<
   { posts: PostListItem[]; chips: string[] }
 >();
 const colorResultCache = new Map<string, PostListItem[]>();
-const DEFAULT_FILTER_KEY = "designs|all|all|recent";
 const EMPTY_POSTS: PostListItem[] = [];
 
 const FEED_PAGE_SIZE = 24;
@@ -87,6 +88,11 @@ function filterCacheKey(
   order: FeedOrder,
 ): string {
   return `${surface}|${category}|${view}|${order}`;
+}
+
+/** The filter the server's first page answers, for whichever surface it's for. */
+function initialFilterKey(surface: FeedSurface): string {
+  return filterCacheKey(surface, "all", "all", "recent");
 }
 
 /** Ignore stale empty cache entries — `[]` is truthy but must not beat server props. */
@@ -181,10 +187,6 @@ function joinSort(view: FeedView, order: FeedOrder): SortKey {
 
 const SORT_MENU_WIDTH = "w-[8.75rem]";
 
-/** Raised Paper stack — the chips carry it. */
-const CHIP_SHADOW =
-  "shadow-[0_0_0_0.5px_rgba(0,0,0,0.09),0_3px_6px_-2px_rgba(0,0,0,0.02),0_1px_1px_0_rgba(0,0,0,0.04)]";
-
 /** Paper node 8B-0 — the "Recently" sort trigger. */
 const SORT_TRIGGER_SHADOW =
   "shadow-[0_0_0_0.5px_rgba(0,0,0,0.09),0_3px_6px_-2px_rgba(0,0,0,0.02),0_1px_1px_0_rgba(0,0,0,0.04),0_0_0_1px_rgba(232,232,232,0.6),0_3px_9px_0_rgba(0,0,0,0.02),0_1px_1px_0_rgba(0,0,0,0.04)]";
@@ -207,13 +209,17 @@ const FOCUS_RING =
 export function ExploreFeed({
   categories,
   initialPosts,
+  initialSurface = "designs",
   error = null,
 }: {
   categories: Category[];
   initialPosts?: PostListItem[] | null;
+  /** Which surface `initialPosts` belongs to — `/?surface=websites` is how the
+   *  app library's sidebar links back here. */
+  initialSurface?: FeedSurface;
   error?: string | null;
 }) {
-  const [surface, setSurface] = useState<FeedSurface>("designs");
+  const [surface, setSurface] = useState<FeedSurface>(initialSurface);
   const [active, setActive] = useState<string>("all");
   // Two axes, not one: `view` picks the set (sidebar), `order` picks the
   // direction (top bar). They compose, so "Featured · Oldest" is reachable.
@@ -344,11 +350,23 @@ export function ExploreFeed({
     activeSurface: surface,
     activeCategory: active,
     onSelect: selectSurface,
-    search,
-    onClearSearch: () => setSearch(null),
-    colors,
-    onColors: applyColors,
   };
+
+  // Searching by word and searching by colour are the same job, so they share
+  // a row. It also gets the colour picker out of the chip rail, which needs
+  // every pixel to keep the categories on one line.
+  const searchRow = (size: "sm" | "lg", onOpen: () => void) => (
+    <>
+      <SearchTrigger
+        active={search}
+        onOpen={onOpen}
+        onClear={() => setSearch(null)}
+        size={size}
+        className="min-w-0 flex-1"
+      />
+      <ColorSearch selected={colors} onSelected={applyColors} size={size} />
+    </>
+  );
 
   const controls = (
     <SortMenu
@@ -367,7 +385,7 @@ export function ExploreFeed({
         <SidebarRail>
           <SidebarContent
             {...sidebarProps}
-            onOpenSearch={() => setPaletteOpen(true)}
+            searchRow={searchRow("sm", () => setPaletteOpen(true))}
           />
         </SidebarRail>
 
@@ -376,10 +394,10 @@ export function ExploreFeed({
             {...sidebarProps}
             sheet
             markerId="sidebar-nav-marker-drawer"
-            onOpenSearch={() => {
+            searchRow={searchRow("lg", () => {
               setMenuOpen(false);
               setPaletteOpen(true);
-            }}
+            })}
             onNavigate={() => setMenuOpen(false)}
             headerTrailing={
               <SidebarCloseButton onClick={() => setMenuOpen(false)} />
@@ -443,6 +461,7 @@ export function ExploreFeed({
           <div className="flex min-h-0 w-full flex-1 flex-col">
             <FeedBody
               initialPosts={safeInitialPosts}
+              initialSurface={initialSurface}
               error={error}
               surface={surface}
               active={active}
@@ -502,6 +521,7 @@ function GridBox({
 
 function FeedBody({
   initialPosts: initialPostsProp,
+  initialSurface,
   error,
   surface,
   active,
@@ -513,6 +533,7 @@ function FeedBody({
   onEditSearch,
 }: {
   initialPosts: PostListItem[];
+  initialSurface: FeedSurface;
   error: string | null;
   surface: FeedSurface;
   active: string;
@@ -526,6 +547,7 @@ function FeedBody({
   // Guard against undefined during HMR / stale call sites after the
   // postsPromise → initialPosts rename.
   const initialPosts = asPostList(initialPostsProp);
+  const initialKey = initialFilterKey(initialSurface);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   // Site entries open a framed preview instead of the media lightbox.
   const [previewPost, setPreviewPost] = useState<PostListItem | null>(null);
@@ -539,19 +561,19 @@ function FeedBody({
   // that override a non-empty `initialPosts` page from the server.
   const [feedPosts, setFeedPosts] = useState<PostListItem[]>(() => {
     if (initialPosts.length > 0) {
-      feedPageCache.set(DEFAULT_FILTER_KEY, {
+      feedPageCache.set(initialKey, {
         posts: initialPosts,
         hasMore: initialPosts.length >= FEED_PAGE_SIZE,
       });
       return initialPosts;
     }
-    return cachedPostsForKey(DEFAULT_FILTER_KEY) ?? initialPosts;
+    return cachedPostsForKey(initialKey) ?? initialPosts;
   });
   const [hasMore, setHasMore] = useState(() => {
     if (initialPosts.length > 0) {
       return initialPosts.length >= FEED_PAGE_SIZE;
     }
-    const cached = feedPageCache.get(DEFAULT_FILTER_KEY);
+    const cached = feedPageCache.get(initialKey);
     return cached?.hasMore ?? false;
   });
   const [loadingMore, setLoadingMore] = useState(false);
@@ -560,24 +582,24 @@ function FeedBody({
   const loadingMoreRef = useRef(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   // Tracks the filter whose page is currently in `feedPosts`.
-  const loadedFilterKey = useRef(DEFAULT_FILTER_KEY);
+  const loadedFilterKey = useRef(initialKey);
 
   // After hydration: adopt a refreshed default page, or restore a longer
   // client-fetched page from cache on soft remounts — never during render
   // (reference changes on deserialized props caused hydration mismatches).
   useEffect(() => {
-    if (surface !== "designs" || active !== "all") return;
+    if (surface !== initialSurface || active !== "all") return;
     if (view !== "all" || order !== "recent") return;
 
     const cachedPosts = asPostList(
-      feedPageCache.get(DEFAULT_FILTER_KEY)?.posts,
+      feedPageCache.get(initialKey)?.posts,
     );
     const keepLonger = cachedPosts.length > initialPosts.length;
 
     if (keepLonger) {
       setFeedPosts(cachedPosts);
-      setHasMore(Boolean(feedPageCache.get(DEFAULT_FILTER_KEY)?.hasMore));
-      loadedFilterKey.current = DEFAULT_FILTER_KEY;
+      setHasMore(Boolean(feedPageCache.get(initialKey)?.hasMore));
+      loadedFilterKey.current = initialKey;
       setFeedBootstrapping(false);
       return;
     }
@@ -592,13 +614,13 @@ function FeedBody({
       return initialPosts;
     });
     setHasMore(initialPosts.length >= FEED_PAGE_SIZE);
-    feedPageCache.set(DEFAULT_FILTER_KEY, {
+    feedPageCache.set(initialKey, {
       posts: initialPosts,
       hasMore: initialPosts.length >= FEED_PAGE_SIZE,
     });
-    loadedFilterKey.current = DEFAULT_FILTER_KEY;
+    loadedFilterKey.current = initialKey;
     setFeedBootstrapping(false);
-  }, [initialPosts, surface, active, view, order]);
+  }, [initialPosts, initialSurface, initialKey, surface, active, view, order]);
 
   // Colour-matched results fetched in place. Stored tagged with the colour key so
   // we can tell fresh results from a previous search's (avoids showing stale posts
@@ -1103,132 +1125,6 @@ function GridSkeletonColumns() {
 
 const POPOVER_SHADOW =
   "shadow-[0_0_0_1px_rgba(232,232,232,0.6),0_3px_9px_0_rgba(0,0,0,0.02),0_1px_1px_0_rgba(0,0,0,0.04),0_14px_36px_-10px_rgba(0,0,0,0.12)]";
-
-/** Scroll fade on the chip rail — matches the canvas it sits on. */
-const CATEGORY_EDGE_FADE = "w-10 from-canvas";
-
-function PillRail({
-  categories,
-  active,
-  onSelect,
-  onPrefetch,
-  className,
-}: {
-  categories: readonly Pick<Category, "slug" | "name">[];
-  active: string;
-  onSelect: (slug: string) => void;
-  onPrefetch?: (slug: string) => void;
-  className?: string;
-}) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const update = () => {
-      setEdges({
-        left: el.scrollLeft > 4,
-        right: el.scrollLeft < el.scrollWidth - el.clientWidth - 4,
-      });
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => {
-      el.removeEventListener("scroll", update);
-      ro.disconnect();
-    };
-  }, [categories]);
-
-  return (
-    <div className={cn("relative min-w-0", className)}>
-      {/* One line, always. Tight padding and a 0.5rem gap are what let all
-          twelve fit without scrolling on a normal desktop; past that it
-          scrolls under the edge fades rather than wrapping.
-
-          `overflow-x: auto` computes the cross axis to `auto` as well — there
-          is no way to scroll one axis and leave the other visible — so the
-          scroller was clipping the chips' drop shadows flat against its top
-          and bottom edges. The padding gives the shadow room inside the clip
-          box and the matching negative margin keeps the row's outer size and
-          the chips' position unchanged. */}
-      <div
-        ref={scrollRef}
-        className="-mx-1.5 -my-2 flex items-center gap-2 overflow-x-auto px-1.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <Pill
-          label="All"
-          active={active === "all"}
-          onClick={() => onSelect("all")}
-          onPrefetch={() => onPrefetch?.("all")}
-        />
-        {categories.map((c) => (
-          <Pill
-            key={c.slug}
-            label={c.name}
-            active={active === c.slug}
-            onClick={() => onSelect(c.slug)}
-            onPrefetch={() => onPrefetch?.(c.slug)}
-          />
-        ))}
-      </div>
-      {/* Paper 6X-0 — edge fades when the rail scrolls */}
-      <div
-        className={cn(
-          "pointer-events-none absolute -inset-y-2 -left-1.5 z-[1] bg-gradient-to-r to-transparent transition-opacity duration-200",
-          CATEGORY_EDGE_FADE,
-          edges.left ? "opacity-100" : "opacity-0",
-        )}
-      />
-      <div
-        className={cn(
-          "pointer-events-none absolute -inset-y-2 -right-1.5 z-[1] bg-gradient-to-l to-transparent transition-opacity duration-200",
-          CATEGORY_EDGE_FADE,
-          edges.right ? "opacity-100" : "opacity-0",
-        )}
-      />
-    </div>
-  );
-}
-
-function Pill({
-  label,
-  active,
-  onClick,
-  onPrefetch,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-  onPrefetch?: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      onPointerEnter={onPrefetch}
-      onFocus={onPrefetch}
-      aria-pressed={active}
-      className={cn(
-        "flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3 text-[0.8125rem] font-medium tracking-tight",
-        CHIP_SHADOW,
-        // Weight is constant; only the fill and the ink move.
-        "transition-[background-color,color,transform] duration-150 ease-out",
-        "active:scale-[0.96] motion-reduce:active:scale-100",
-        FOCUS_RING,
-        active
-          ? "bg-chip-on text-chip-on-fg"
-          // ink-2, not ink-3: on a chip this light the old #707275 came in at
-          // 4.31:1, under AA. Lightness is the only channel that moved.
-          : "bg-chip text-ink-2 hover:bg-chip-hover hover:text-ink",
-      )}
-    >
-      {label}
-    </button>
-  );
-}
 
 function SortMenu({
   value,

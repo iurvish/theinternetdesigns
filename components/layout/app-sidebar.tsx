@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, type ReactNode } from "react";
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
+import Link, { useLinkStatus } from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
+import { useTravel } from "@/lib/use-travel";
 import { cn } from "@/lib/utils";
 import { SITE_NAME } from "@/lib/site-config";
-import { ColorSearch } from "@/features/posts/color-search";
-import { SearchTrigger } from "@/features/posts/search-command";
-import type { ActiveSearch } from "@/features/posts/search-filter";
 import type { FeedSurface } from "@/features/posts/queries";
 
 export const SIDEBAR_WIDTH = "16rem";
@@ -48,24 +47,34 @@ const FADE = { duration: 0.18, ease: [0.23, 1, 0.32, 1] } as const;
  * as a toy the fifth time you see it.
  */
 const MARKER_SPRING = { type: "spring", duration: 0.38, bounce: 0.18 } as const;
+type Surface = FeedSurface | "apps";
+
 const MARKER_ID = "sidebar-nav-marker";
 
 /**
  * Designs and Websites are different kinds of thing, not two filters over one
  * pile: a website entry has a live URL and opens a framed preview, a design is
- * media and opens the lightbox. So the first two switch `surface`, and only
+ * media and opens the lightbox. So those two switch `surface`, and only
  * the design surface has categories to narrow with.
+ *
+ * App Screens is a set of pages of its own (`/apps`), not a feed, so it is
+ * always a link. The other two are links only when there is no feed on the page
+ * to switch, which is what `href` is for.
  */
 export const SIDEBAR_NAV: {
   label: string;
-  surface?: FeedSurface;
-  category?: string;
-  /** No surface behind it yet — rendered, but inert and labelled. */
-  soon?: boolean;
+  surface: Surface;
+  category: string;
+  href: string;
 }[] = [
-  { label: "Designs", surface: "designs", category: "all" },
-  { label: "Websites", surface: "websites", category: "all" },
-  { label: "App Screenshots", soon: true },
+  { label: "Designs", surface: "designs", category: "all", href: "/" },
+  { label: "App Screens", surface: "apps", category: "all", href: "/apps" },
+  {
+    label: "Websites",
+    surface: "websites",
+    category: "all",
+    href: "/?surface=websites",
+  },
 ];
 
 /**
@@ -78,38 +87,41 @@ export const SIDEBAR_NAV: {
  * rows of different label widths.
  *
  * `markerId` is per-instance: the rail and the drawer can both be mounted, and
- * sharing one id would make Motion morph the marker between two trees that are
- * in different places on screen.
+ * sharing one id would send the marker from one to the other.
  */
 function NavRow({
   label,
   active,
+  href,
   onClick,
+  surface,
+  setGoingTo,
   markerId,
   sheet,
 }: {
   label: string;
   active?: boolean;
+  /** Renders the row as a link; without it, it's a button. */
+  href?: string;
   onClick?: () => void;
+  surface: Surface;
+  setGoingTo: (surface: Surface | null) => void;
   markerId: string;
   sheet?: boolean;
 }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        // 2.25rem tall and the full width of the rail, so the hit area clears
-        // the desktop floor without a bleeding pseudo-element. On the phone
-        // sheet it's a thumb target, so it gets more.
-        "group flex w-full items-center gap-2.5 rounded-lg px-2 text-left font-medium tracking-tight",
-        sheet ? "h-12 text-[1.0625rem]" : "h-9 text-sm",
-        "transition-colors duration-150 ease-out",
-        FOCUS,
-        active ? "text-ink" : "text-ink-2 hover:text-ink",
-      )}
-    >
+  const className = cn(
+    // 2.25rem tall and the full width of the rail, so the hit area clears
+    // the desktop floor without a bleeding pseudo-element. On the phone
+    // sheet it's a thumb target, so it gets more.
+    "group flex w-full items-center gap-2.5 rounded-lg px-2 text-left font-medium tracking-tight",
+    sheet ? "h-12 text-[1.0625rem]" : "h-9 text-sm",
+    "transition-colors duration-150 ease-out",
+    FOCUS,
+    active ? "text-ink" : "text-ink-2 hover:text-ink",
+  );
+
+  const content = (
+    <>
       <span className="min-w-0 truncate">{label}</span>
       {/* Marker only on the selected row. Hover is carried by the ink colour
           alone — a ghost marker on hover made every row look half-selected. */}
@@ -120,19 +132,73 @@ function NavRow({
             sheet ? "size-2.5" : "size-2",
           )}
         >
-          <motion.span
-            layoutId={markerId}
-            transition={MARKER_SPRING}
-            className={cn(
-              "rounded-[0.125rem] bg-ink",
-              sheet ? "size-2" : "size-1.5",
-            )}
-            aria-hidden
-          />
+          <Marker id={markerId} sheet={sheet} />
         </span>
       ) : null}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        // The whole page, not just its shell: the feed is rendered per request,
+        // so by default it would only start loading on click.
+        prefetch
+        onClick={onClick}
+        aria-current={active ? "page" : undefined}
+        className={className}
+      >
+        {content}
+        <PendingReporter surface={surface} setGoingTo={setGoingTo} />
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      className={className}
+    >
+      {content}
     </button>
   );
+}
+
+function Marker({ id, sheet }: { id: string; sheet?: boolean }) {
+  const ref = useTravel<HTMLSpanElement>(id, MARKER_SPRING);
+  return (
+    <span
+      ref={ref}
+      className={cn(
+        "rounded-[0.125rem] bg-ink",
+        sheet ? "size-2" : "size-1.5",
+      )}
+      aria-hidden
+    />
+  );
+}
+
+/**
+ * The old page stays up until the new one is ready, so this tells the sidebar
+ * a visit has started: the marker goes when you click, not when it arrives.
+ */
+function PendingReporter({
+  surface,
+  setGoingTo,
+}: {
+  surface: Surface;
+  setGoingTo: (surface: Surface | null) => void;
+}) {
+  const { pending } = useLinkStatus();
+  useEffect(() => {
+    if (!pending) return;
+    setGoingTo(surface);
+    return () => setGoingTo(null);
+  }, [pending, surface, setGoingTo]);
+  return null;
 }
 
 /**
@@ -160,24 +226,19 @@ export function SidebarContent({
   activeSurface,
   activeCategory,
   onSelect,
-  search,
-  onOpenSearch,
-  onClearSearch,
+  searchRow,
   onNavigate,
   headerTrailing,
   markerId = MARKER_ID,
-  colors,
-  onColors,
   sheet,
 }: {
-  activeSurface: FeedSurface;
+  activeSurface: Surface;
   activeCategory: string;
-  onSelect: (surface: FeedSurface, category: string) => void;
-  search: ActiveSearch | null;
-  onOpenSearch: () => void;
-  onClearSearch: () => void;
-  colors: string[];
-  onColors: (next: string[]) => void;
+  /** Switches the feed in place. Omit it where there is no feed to switch, and
+   *  the rows become links. */
+  onSelect?: (surface: FeedSurface, category: string) => void;
+  /** What searching means depends on the surface, so the page supplies it. */
+  searchRow?: ReactNode;
   /** Fired after any choice, so the mobile drawer can dismiss itself. */
   onNavigate?: () => void;
   /** Sits at the end of the brand row — the drawer's close button goes here
@@ -188,6 +249,9 @@ export function SidebarContent({
   /** Full-screen mobile sheet rather than the desktop rail. */
   sheet?: boolean;
 }) {
+  // Where a click is headed, until that page takes over.
+  const [goingTo, setGoingTo] = useState<Surface | null>(null);
+
   return (
     <div
       className={cn(
@@ -224,57 +288,47 @@ export function SidebarContent({
         {headerTrailing}
       </div>
 
-      {/* Searching by word and searching by colour are the same job, so they
-          share a row. It also gets the colour picker out of the chip rail,
-          which needs every pixel to keep the categories on one line. */}
-      <div
-        className={cn(
-          "flex shrink-0 items-stretch gap-1.5",
-          sheet ? "mt-6" : "mt-3.5",
-        )}
-      >
-        <SearchTrigger
-          active={search}
-          onOpen={onOpenSearch}
-          onClear={onClearSearch}
-          size={sheet ? "lg" : "sm"}
-          className="min-w-0 flex-1"
-        />
-        <ColorSearch
-          selected={colors}
-          onSelected={onColors}
-          size={sheet ? "lg" : "sm"}
-        />
-      </div>
+      {searchRow ? (
+        <div
+          className={cn(
+            "flex shrink-0 items-stretch gap-1.5",
+            sheet ? "mt-6" : "mt-3.5",
+          )}
+        >
+          {searchRow}
+        </div>
+      ) : null}
 
       <nav
         className={cn("flex shrink-0 flex-col", sheet ? "mt-6" : "mt-4")}
         aria-label="Browse"
+        data-travel-root
       >
-        <LayoutGroup id={markerId}>
-          {SIDEBAR_NAV.map(({ label, surface, category, soon }) =>
-            soon || !surface || !category ? (
-              <SoonRow key={label} label={label} sheet={sheet} />
-            ) : (
-              <NavRow
-                key={label}
-                label={label}
-                markerId={markerId}
-                sheet={sheet}
-                // Websites stays lit under any of its chips; the design rows
-                // are category shortcuts, so they need the exact match.
-                active={
-                  activeSurface === surface &&
-                  (surface === "websites" || activeCategory === category)
-                }
-                onClick={() => {
-                  onSelect(surface, category);
-                  onNavigate?.();
-                }}
-              />
-            ),
-          )}
-        </LayoutGroup>
+        {SIDEBAR_NAV.map(({ label, surface, category, href }) => (
+          <NavRow
+            key={label}
+            label={label}
+            href={
+              onSelect !== undefined && surface !== "apps" ? undefined : href
+            }
+            // The design row is a category shortcut, so it needs the exact
+            // match; the others stay lit under any of their chips.
+            active={
+              goingTo !== null
+                ? goingTo === surface
+                : activeSurface === surface &&
+                  (surface !== "designs" || activeCategory === category)
+            }
+            surface={surface}
+            setGoingTo={setGoingTo}
+            markerId={markerId}
+            sheet={sheet}
+            onClick={() => {
+              if (surface !== "apps") onSelect?.(surface, category);
+              onNavigate?.();
+            }}
+          />
+        ))}
 
         {/* Short dashed rule — it marks a change of kind (places to browse vs.
             people to browse), not a full section break. */}

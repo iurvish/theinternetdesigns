@@ -1,0 +1,1894 @@
+{
+ "slug": "linear",
+ "platform": "Android",
+ "version": "1.113.0",
+ "captured": "2026-12-25",
+ "sections": [
+  {
+   "slug": "onboarding",
+   "name": "Onboarding",
+   "what": "Login by Google, email, SAML SSO or passkey, then workspace setup."
+  },
+  {
+   "slug": "navigation",
+   "name": "Navigation",
+   "what": "Moves between sections and lets you reorder or hide them."
+  },
+  {
+   "slug": "inbox",
+   "name": "Inbox",
+   "what": "Collects notifications, with swipes to mark unread or delete."
+  },
+  {
+   "slug": "my-issues",
+   "name": "My issues",
+   "what": "Lists issues assigned to you, created by you or followed by you."
+  },
+  {
+   "slug": "create-issue",
+   "name": "Create issue",
+   "what": "Title, description, status, priority, assignee, labels, project and due date."
+  },
+  {
+   "slug": "issue-detail",
+   "name": "Issue detail",
+   "what": "Shows an issue with its properties, activity and comments."
+  },
+  {
+   "slug": "projects",
+   "name": "Projects",
+   "what": "Groups issues, with status, health and written updates."
+  },
+  {
+   "slug": "pulse",
+   "name": "Pulse",
+   "what": "A feed of project updates."
+  },
+  {
+   "slug": "filters-and-views",
+   "name": "Filters and views",
+   "what": "Filters, groups and sorts lists."
+  },
+  {
+   "slug": "search",
+   "name": "Search",
+   "what": "Searches issues, projects and documents."
+  },
+  {
+   "slug": "favorites",
+   "name": "Favorites",
+   "what": "Keeps chosen items close."
+  },
+  {
+   "slug": "teams",
+   "name": "Teams",
+   "what": "A team's issues, projects, documents and members."
+  },
+  {
+   "slug": "linear-agent",
+   "name": "Linear Agent",
+   "what": "Answers questions about your work in a chat."
+  },
+  {
+   "slug": "settings",
+   "name": "Settings",
+   "what": "Workspace, notifications, appearance and support links."
+  },
+  {
+   "slug": "dark-mode",
+   "name": "Dark mode",
+   "what": "Dark versions of key screens."
+  }
+ ],
+ "screens": [
+  {
+   "id": "onboarding-01-welcome-default",
+   "name": "Welcome",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Button"
+   ],
+   "text": "Welcome to Linear · Get started"
+  },
+  {
+   "id": "onboarding-02-login-options-default",
+   "name": "Login options",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Button",
+    "Browser bar"
+   ],
+   "text": "Log in to Linear · Continue with Google · Continue with email · Continue with SAML SSO · Log in with passkey"
+  },
+  {
+   "id": "onboarding-03-email-login-empty",
+   "name": "Email login",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Button",
+    "Text link"
+   ],
+   "text": "What’s your email address? · Enter your email address… · Continue with email · Back to login"
+  },
+  {
+   "id": "onboarding-04-email-login-no-email-entered-error",
+   "name": "Email login, no email entered",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Button",
+    "Inline error"
+   ],
+   "text": "What’s your email address? · Please enter an email address for login. · Continue with email · Back to login"
+  },
+  {
+   "id": "onboarding-05-saml-sso-login-empty",
+   "name": "SAML SSO login",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Button",
+    "Text link"
+   ],
+   "text": "What’s your email address? · Enter your email address… · Continue with SAML · Back to login"
+  },
+  {
+   "id": "onboarding-06-saml-sso-login-no-email-entered-error",
+   "name": "SAML SSO login, no email entered",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Button",
+    "Inline error"
+   ],
+   "text": "What’s your email address? · Please enter an email address for SAML SSO login. · Continue with SAML · Back to login"
+  },
+  {
+   "id": "onboarding-07-login-for-returning-user-default",
+   "name": "Login for returning user",
+   "section": "onboarding",
+   "pattern": "Login",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Logo",
+    "Button"
+   ],
+   "text": "Linear · Add an account · Continue with Google · You used · Google · to log in last time · Continue with email · Continue with SAML SSO · Log in with passkey · Notifications alt+T · linear.app"
+  },
+  {
+   "id": "onboarding-08-create-workspace-empty",
+   "name": "Create workspace",
+   "section": "onboarding",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Select",
+    "Button"
+   ],
+   "text": ""
+  },
+  {
+   "id": "onboarding-09-create-workspace-filled-filled",
+   "name": "Create workspace, filled",
+   "section": "onboarding",
+   "pattern": "Form",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Select",
+    "Button"
+   ],
+   "text": "Linear · Create a workspace · Move work forward across teams and agents · Name · Test · URL · linear.app · test · Region · European Union · Create workspace · Using · Use a different email · Notifications alt+T"
+  },
+  {
+   "id": "onboarding-10-create-workspace-url-taken-error",
+   "name": "Create workspace, URL taken",
+   "section": "onboarding",
+   "pattern": "Form",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Select",
+    "Inline error"
+   ],
+   "text": "Linear · Create a workspace · Move work forward across teams and agents · Name · Test · URL · linear.app · test · This workspace URL is already taken. · Region · European Union · Create workspace · Using · Use a different email · Notifications alt+T"
+  },
+  {
+   "id": "onboarding-11-create-workspace-invalid-url-error",
+   "name": "Create workspace, invalid URL",
+   "section": "onboarding",
+   "pattern": "Form",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Select",
+    "Inline error"
+   ],
+   "text": "Linear · Create a workspace · Move work forward across teams and agents · Name · Test · URL · linear.app · test-- · Invalid format, cannot start or end with a dash · Region · European Union · Create workspace · Using · Use a different email · Notifications alt+T"
+  },
+  {
+   "id": "onboarding-12-login-error-message-error",
+   "name": "Login error message",
+   "section": "onboarding",
+   "pattern": "Welcome",
+   "state": "Error",
+   "theme": "Light",
+   "elements": [
+    "Toast",
+    "Button"
+   ],
+   "text": "Welcome to · Linear · Error logging in · Get started"
+  },
+  {
+   "id": "onboarding-13-notification-permission-default",
+   "name": "Notification permission",
+   "section": "onboarding",
+   "pattern": "Permission",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "Allow Linear to send you notifications? · Allow · Don’t allow"
+  },
+  {
+   "id": "navigation-01-navigation-menu-default",
+   "name": "Navigation menu",
+   "section": "navigation",
+   "pattern": "Navigation",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Menu",
+    "List"
+   ],
+   "text": "Updates from initiatives and projects that you're a part of or subscribed to wil · For me · Popular · Recent · Pulse · T · Test · Inbox · My issues · Favorites · Projects · Views · Teams · Settings · Search"
+  },
+  {
+   "id": "navigation-02-customize-navigation-default",
+   "name": "Customize navigation",
+   "section": "navigation",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Drag handle"
+   ],
+   "text": "Visible · Inbox · My issues · Pulse · Favorites · Projects · Views · Teams · Settings · Search · Hidden · No hidden items · Cancel · Customize"
+  },
+  {
+   "id": "inbox-01-inbox-with-unread-message-default",
+   "name": "Inbox with unread message",
+   "section": "inbox",
+   "pattern": "Inbox",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "List",
+    "Badge"
+   ],
+   "text": "Welcome to Test · Welcome to the workspace·now · Inbox"
+  },
+  {
+   "id": "inbox-02-inbox-options-default",
+   "name": "Inbox options",
+   "section": "inbox",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Priority inbox · Filter · Display options · Mark all as read · Delete all notifications"
+  },
+  {
+   "id": "inbox-03-welcome-message-default",
+   "name": "Welcome message",
+   "section": "inbox",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Video",
+    "Text link",
+    "List"
+   ],
+   "text": "Watch an introductory video and access a list of resources below. · Resources · • · Join a live onboarding session Learn the essentials and see demos of core wo · Join our Slack community Connect with other Linear users and get tips · Onboarding videos Everything you need to know to get started with Linear · AI workflows Leverage agents for project scoping, bug reports, and day-to-da · Key features · Welcome to Test"
+  },
+  {
+   "id": "inbox-04-welcome-message-scrolled-default",
+   "name": "Welcome message, scrolled",
+   "section": "inbox",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Text link",
+    "Image"
+   ],
+   "text": "• · Onboarding videos Everything you need to know to get started with Linear · AI workflows Leverage agents for project scoping, bug reports, and day-to-da · Key features · AI & Agents Automate your product development processes and operations · Integration directory Discover 150+ connections from support tools (Intercom · If what you’re looking for doesn’t exist yet, be sure to check out the Linear AP · If you have any questions hit the ? in the bottom left and select Contact us. · Welcome to Test"
+  },
+  {
+   "id": "inbox-05-swipe-to-mark-unread-default",
+   "name": "Swipe to mark unread",
+   "section": "inbox",
+   "pattern": "Inbox",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "List",
+    "Swipe action"
+   ],
+   "text": "Welcome to Test · Welcome to the workspace·19m · Inbox"
+  },
+  {
+   "id": "inbox-06-swipe-to-delete-default",
+   "name": "Swipe to delete",
+   "section": "inbox",
+   "pattern": "Inbox",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "List",
+    "Swipe action"
+   ],
+   "text": "Welcome to Test · Welcome to the workspace·19m · Inbox"
+  },
+  {
+   "id": "my-issues-01-my-issues-empty-empty",
+   "name": "My issues, empty",
+   "section": "my-issues",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No issues assigned to you · Assigned · Created · Subscribed · My issues"
+  },
+  {
+   "id": "my-issues-02-my-issues-filled",
+   "name": "My issues",
+   "section": "my-issues",
+   "pattern": "List",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "List",
+    "Toast"
+   ],
+   "text": "In Progress · Search results load slowly · Todo · Add dark mode to settings · Redesign onboarding flow · Assigned · Created · Subscribed · My issues · Added to favorites"
+  },
+  {
+   "id": "create-issue-01-new-issue-empty",
+   "name": "New issue",
+   "section": "create-issue",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips",
+    "Toolbar"
+   ],
+   "text": "Issue title · Backlog · Priority · Label · Project · Test"
+  },
+  {
+   "id": "create-issue-02-new-issue-with-title-filled",
+   "name": "New issue with title",
+   "section": "create-issue",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips",
+    "Toolbar"
+   ],
+   "text": "Editor · / Redesign onboarding flow · Backlog · Priority · Label · Project · Test"
+  },
+  {
+   "id": "create-issue-03-status-picker-default",
+   "name": "Status picker",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Status · Backlog · Todo · In Progress · Done · Canceled"
+  },
+  {
+   "id": "create-issue-04-priority-picker-default",
+   "name": "Priority picker",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Priority · No priority · Urgent · High · Medium · Low"
+  },
+  {
+   "id": "create-issue-05-label-picker-default",
+   "name": "Label picker",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Search field",
+    "List"
+   ],
+   "text": "Labels · Bug · Feature · Improvement · Choose labels…"
+  },
+  {
+   "id": "create-issue-06-assignee-picker-default",
+   "name": "Assignee picker",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Search field",
+    "List"
+   ],
+   "text": "Assignee · No assignee · Assign to…"
+  },
+  {
+   "id": "create-issue-07-all-properties-default",
+   "name": "All properties",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List",
+    "Chips"
+   ],
+   "text": "Properties · Todo · High · Add due date · Labels · Feature · Project · Add to project"
+  },
+  {
+   "id": "create-issue-08-due-date-picker-default",
+   "name": "Due date picker",
+   "section": "create-issue",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Due date · Tomorrow · Sat, Dec 26 · End of this week · Jan 01, 2027 · In one week · Custom…"
+  },
+  {
+   "id": "create-issue-09-new-issue-filled-filled",
+   "name": "New issue, filled",
+   "section": "create-issue",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips",
+    "Toolbar"
+   ],
+   "text": "Editor · Simplify the first run so new people reach the inbox faster. · Redesign onboarding flow · Todo · High · Feature · Project · Test"
+  },
+  {
+   "id": "create-issue-10-new-issue-sending-loading",
+   "name": "New issue, sending",
+   "section": "create-issue",
+   "pattern": "Create",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips"
+   ],
+   "text": "Editor · Simplify the first run so new people reach the inbox faster. · Redesign onboarding flow · Todo · High · Feature · Project · Test"
+  },
+  {
+   "id": "create-issue-11-issue-created-success",
+   "name": "Issue created",
+   "section": "create-issue",
+   "pattern": "List",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Toast",
+    "List",
+    "Tab bar"
+   ],
+   "text": "Linear · Reviews are public and include your account and device info. Learn more · Not now · Submit"
+  },
+  {
+   "id": "issue-detail-01-issue-detail-with-comment-filled",
+   "name": "Issue detail with comment",
+   "section": "issue-detail",
+   "pattern": "Detail",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Chips",
+    "Comment",
+    "Timeline"
+   ],
+   "text": "Add description… · Add sub-issue · Activity · [hidden] created the issue · 2 minutes ago · [hidden] self-assigned the issue · now · Reproduced on a slow connection. Looking into it. · Reply · In Progress · Urgent · Bug · Project · TES-3 · Search results load slowly · Add comment…"
+  },
+  {
+   "id": "issue-detail-02-issue-detail-with-description-default",
+   "name": "Issue detail with description",
+   "section": "issue-detail",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Chips",
+    "Timeline"
+   ],
+   "text": "Simplify the first run so new people reach the inbox faster. · Add sub-issue · Activity · [hidden] created the issue · 7 minutes ago · [hidden] self-assigned the issue · Todo · High · Feature · Project · TES-2 · Redesign onboarding flow · Add comment…"
+  },
+  {
+   "id": "issue-detail-03-issue-actions-default",
+   "name": "Issue actions",
+   "section": "issue-detail",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Share · Copy · Favorite · Unsubscribe · Remind me · Edit issue · Add link · Move to team… · Delete issue"
+  },
+  {
+   "id": "issue-detail-04-copy-options-default",
+   "name": "Copy options",
+   "section": "issue-detail",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Copy · Link · Issue ID · Git branch name"
+  },
+  {
+   "id": "issue-detail-05-remind-me-default",
+   "name": "Remind me",
+   "section": "issue-detail",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Remind me · An hour from now · 1:26 AM · In 3 hours · 3:26 AM · In the morning · 9:00 AM · This evening · 6:00 PM · Tomorrow · Dec 26 at 9:00 AM · Next week · Dec 28 at 9:00 AM · A month from now · Jan 25 at 9:00 AM"
+  },
+  {
+   "id": "issue-detail-06-edit-issue-filled",
+   "name": "Edit issue",
+   "section": "issue-detail",
+   "pattern": "Edit",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Toolbar"
+   ],
+   "text": "Editor · / Search results load slowly · Edit issue"
+  },
+  {
+   "id": "issue-detail-07-write-a-comment-filled",
+   "name": "Write a comment",
+   "section": "issue-detail",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Text field",
+    "Toolbar"
+   ],
+   "text": "Add description… · Add sub-issue · Activity · [hidden] created the issue · 1 minute ago · [hidden] self-assigned the issue · In Progress · Urgent · Bug · Project · TES-3 · Search results load slowly · Editor · Reproduced on a slow connection. Looking into it."
+  },
+  {
+   "id": "issue-detail-08-comment-actions-default",
+   "name": "Comment actions",
+   "section": "issue-detail",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Reactions",
+    "List"
+   ],
+   "text": "[hidden] Reproduced on a slow connection. Looking into it. · December 25, 2026 at 12:26 AM · Edit · Resolve thread · Copy text · Copy link · New issue from comment · New sub-issue from comment · Delete"
+  },
+  {
+   "id": "issue-detail-09-add-sub-issue-default",
+   "name": "Add sub-issue",
+   "section": "issue-detail",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Create new sub-issue · Link existing issue"
+  },
+  {
+   "id": "issue-detail-10-change-status-default",
+   "name": "Change status",
+   "section": "issue-detail",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Status · Backlog · Todo · In Progress · Done · Canceled · Duplicate"
+  },
+  {
+   "id": "issue-detail-11-issue-marked-done-success",
+   "name": "Issue marked done",
+   "section": "issue-detail",
+   "pattern": "Detail",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Chips",
+    "Timeline"
+   ],
+   "text": "Add description… · Add sub-issue · Activity · [hidden] created the issue · 10 minutes ago · [hidden] self-assigned the issue · [hidden] changed status from Todo to Done · Done · Medium · Label · Project · TES-4 · Add dark mode to settings · Add comment…"
+  },
+  {
+   "id": "issue-detail-12-add-link-empty",
+   "name": "Add link",
+   "section": "issue-detail",
+   "pattern": "Form",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Text field",
+    "Button"
+   ],
+   "text": "Add link · URL · Title (optional) · Cancel · OK"
+  },
+  {
+   "id": "issue-detail-13-delete-confirmation-default",
+   "name": "Delete confirmation",
+   "section": "issue-detail",
+   "pattern": "Dialog",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Button"
+   ],
+   "text": "Are you sure you want to delete \"Add dark mode to settings\"? · Delete · Cancel"
+  },
+  {
+   "id": "projects-01-projects-empty-empty",
+   "name": "Projects, empty",
+   "section": "projects",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Empty state"
+   ],
+   "text": "No projects to show · Projects"
+  },
+  {
+   "id": "projects-02-create-options-default",
+   "name": "Create options",
+   "section": "projects",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Project · Issue"
+  },
+  {
+   "id": "projects-03-new-project-empty",
+   "name": "New project",
+   "section": "projects",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips"
+   ],
+   "text": "Project name · Short summary… · Test · Backlog · No priority · Lead · Members"
+  },
+  {
+   "id": "projects-04-project-icon-and-color-default",
+   "name": "Project icon and color",
+   "section": "projects",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Color picker",
+    "Icon grid",
+    "Search field"
+   ],
+   "text": "Search icons · Smileys & People · Animals & Nature · Food & Drink · Activity · Project icon"
+  },
+  {
+   "id": "projects-05-project-status-picker-default",
+   "name": "Project status picker",
+   "section": "projects",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Status · Backlog · Planned · In Progress · Completed · Canceled"
+  },
+  {
+   "id": "projects-06-new-project-filled-filled",
+   "name": "New project, filled",
+   "section": "projects",
+   "pattern": "Create",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips"
+   ],
+   "text": "Mobile app refresh · A cleaner, faster mobile experience. · Test · In Progress · No priority · Lead · Members"
+  },
+  {
+   "id": "projects-07-project-created-success",
+   "name": "Project created",
+   "section": "projects",
+   "pattern": "List",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "List",
+    "Toast",
+    "Tab bar"
+   ],
+   "text": "In Progress · Mobile app refresh · A cleaner, faster mobile experience. · 0% · Projects · Project created · View project"
+  },
+  {
+   "id": "projects-08-project-overview-default",
+   "name": "Project overview",
+   "section": "projects",
+   "pattern": "Detail",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Chips"
+   ],
+   "text": "A cleaner, faster mobile experience. · Properties · In Progress · No priority · Lead · Dec 25 · Test · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh"
+  },
+  {
+   "id": "projects-09-project-activity-empty-empty",
+   "name": "Project activity, empty",
+   "section": "projects",
+   "pattern": "Detail",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No project updates or comments yet · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh · Add comment…"
+  },
+  {
+   "id": "projects-10-project-issues-empty-empty",
+   "name": "Project issues, empty",
+   "section": "projects",
+   "pattern": "Detail",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No issues to show · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh"
+  },
+  {
+   "id": "projects-11-project-actions-default",
+   "name": "Project actions",
+   "section": "projects",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Find in view · Display options · Share · Copy link · Favorite · Pin to tab bar · Edit project · Delete project"
+  },
+  {
+   "id": "projects-12-create-from-project-default",
+   "name": "Create from project",
+   "section": "projects",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Project update · Issue"
+  },
+  {
+   "id": "projects-13-new-project-update-empty",
+   "name": "New project update",
+   "section": "projects",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips"
+   ],
+   "text": "Editor · / On track"
+  },
+  {
+   "id": "projects-14-project-health-picker-default",
+   "name": "Project health picker",
+   "section": "projects",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "List"
+   ],
+   "text": "Health · On track · At risk · Off track"
+  },
+  {
+   "id": "projects-15-project-update-posted-success",
+   "name": "Project update posted",
+   "section": "projects",
+   "pattern": "Detail",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Timeline",
+    "Reactions"
+   ],
+   "text": "On track · now · New navigation is ready for review. Search speed is next. · Status · In Progress · Start date · Not set · Dec 25th · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh · Add comment…"
+  },
+  {
+   "id": "projects-16-project-issues-filled",
+   "name": "Project issues",
+   "section": "projects",
+   "pattern": "Detail",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "List",
+    "Toast"
+   ],
+   "text": "Backlog · Polish tab bar icons · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh · Issue created · View issue"
+  },
+  {
+   "id": "pulse-01-pulse-empty-empty",
+   "name": "Pulse, empty",
+   "section": "pulse",
+   "pattern": "Feed",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "Updates from initiatives and projects that you're a part of or subscribed to wil · For me · Popular · Recent · Pulse"
+  },
+  {
+   "id": "pulse-02-pulse-feed-filled",
+   "name": "Pulse feed",
+   "section": "pulse",
+   "pattern": "Feed",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "Reactions"
+   ],
+   "text": "Today · Mobile app refresh · On track · now · New navigation is ready for review. Search speed is next. · Status · In Progress · Start date · Not set · Dec 25th · You're all caught up · For me · Popular · Recent · Pulse"
+  },
+  {
+   "id": "pulse-03-pulse-options-default",
+   "name": "Pulse options",
+   "section": "pulse",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Subscription · Show unread badge"
+  },
+  {
+   "id": "filters-and-views-01-views-empty-empty",
+   "name": "Views, empty",
+   "section": "filters-and-views",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No views to show · Issues · Projects · Initiatives · Views"
+  },
+  {
+   "id": "filters-and-views-02-display-options-default",
+   "name": "Display options",
+   "section": "filters-and-views",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List",
+    "Switch",
+    "Chips"
+   ],
+   "text": "Grouping · Status · Ordering · Created · Sort · Newest first · Completed issues · All · Show sub-issues · Maximum title length · 1 line · Row properties · Reset · Priority · Assignee · ID · Labels · Milestone · Cycle · Due date · Estimate"
+  },
+  {
+   "id": "filters-and-views-03-all-filters-default",
+   "name": "All filters",
+   "section": "filters-and-views",
+   "pattern": "Filter",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Search field",
+    "List"
+   ],
+   "text": "All filters · Team · Cycle · Status type · Assignee · Creator · Agent · Search all filters"
+  },
+  {
+   "id": "filters-and-views-04-search-filters-filled",
+   "name": "Search filters",
+   "section": "filters-and-views",
+   "pattern": "Filter",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Search field",
+    "List"
+   ],
+   "text": "All filters · Priority · prio"
+  },
+  {
+   "id": "filters-and-views-05-priority-filter-values-default",
+   "name": "Priority filter values",
+   "section": "filters-and-views",
+   "pattern": "Filter",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Priority · No priority · Urgent · High · Medium · Low · Search all filters"
+  },
+  {
+   "id": "filters-and-views-06-filter-applied-filled",
+   "name": "Filter applied",
+   "section": "filters-and-views",
+   "pattern": "Filter",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Chips",
+    "List"
+   ],
+   "text": "Applied filters · Priority · is · High · All filters · prio"
+  },
+  {
+   "id": "filters-and-views-07-filtered-list-success",
+   "name": "Filtered list",
+   "section": "filters-and-views",
+   "pattern": "List",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Badge",
+    "List"
+   ],
+   "text": "Todo · Redesign onboarding flow · Assigned · 1 · Created · Subscribed · My issues"
+  },
+  {
+   "id": "search-01-search-empty",
+   "name": "Search",
+   "section": "search",
+   "pattern": "Search",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Search field",
+    "List"
+   ],
+   "text": "Teams · Test · Search workspace…"
+  },
+  {
+   "id": "search-02-search-results-filled",
+   "name": "Search results",
+   "section": "search",
+   "pattern": "Search",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Search field",
+    "List"
+   ],
+   "text": "Matches · Search results load slowly · search"
+  },
+  {
+   "id": "search-03-search-suggestions-no-matches-empty",
+   "name": "Search suggestions, no matches",
+   "section": "search",
+   "pattern": "Search",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Search field",
+    "List"
+   ],
+   "text": "No matches · Search zebra · zebra"
+  },
+  {
+   "id": "search-04-no-search-results-empty",
+   "name": "No search results",
+   "section": "search",
+   "pattern": "Search",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Search field",
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No results for \"zebra\" · All · Issues · Projects · Documents · zebra"
+  },
+  {
+   "id": "favorites-01-favorites-empty-empty",
+   "name": "Favorites, empty",
+   "section": "favorites",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "Empty state"
+   ],
+   "text": "Add items to your favorites for fast access · Favorites"
+  },
+  {
+   "id": "favorites-02-favorites-filled",
+   "name": "Favorites",
+   "section": "favorites",
+   "pattern": "List",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "List"
+   ],
+   "text": "Mobile app refresh · Favorites"
+  },
+  {
+   "id": "teams-01-teams-default",
+   "name": "Teams",
+   "section": "teams",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tab bar",
+    "List"
+   ],
+   "text": "Test · Teams"
+  },
+  {
+   "id": "teams-02-team-home-empty",
+   "name": "Team home",
+   "section": "teams",
+   "pattern": "Detail",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tabs"
+   ],
+   "text": "Pinned resources · Add documents and links. Organize by creating sections. · Overview · Documents · Members · �Test · Home"
+  },
+  {
+   "id": "teams-03-team-sections-default",
+   "name": "Team sections",
+   "section": "teams",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Home · Issues · Projects · Views"
+  },
+  {
+   "id": "teams-04-team-issues-filled",
+   "name": "Team issues",
+   "section": "teams",
+   "pattern": "List",
+   "state": "Filled",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "List"
+   ],
+   "text": "In Progress · Search results load slowly · Todo · Add dark mode to settings · Redesign onboarding flow · Get familiar with Linear · Backlog · Polish tab bar icons · All issues · Active · �Test · Issues"
+  },
+  {
+   "id": "teams-05-team-documents-empty-empty",
+   "name": "Team documents, empty",
+   "section": "teams",
+   "pattern": "List",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "Empty state"
+   ],
+   "text": "No documents to show · Overview · Documents · Members · �Test · Home"
+  },
+  {
+   "id": "teams-06-team-members-default",
+   "name": "Team members",
+   "section": "teams",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Tabs",
+    "List"
+   ],
+   "text": "Overview · Documents · Members · �Test · Home"
+  },
+  {
+   "id": "teams-07-team-actions-default",
+   "name": "Team actions",
+   "section": "teams",
+   "pattern": "Menu",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Menu"
+   ],
+   "text": "Overview · Documents · Members · �Test · Home"
+  },
+  {
+   "id": "linear-agent-01-linear-agent-empty",
+   "name": "Linear Agent",
+   "section": "linear-agent",
+   "pattern": "Chat",
+   "state": "Empty",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "Chips",
+    "Text field"
+   ],
+   "text": "Welcome to Linear Agent · Ask anything or tell Linear what you need · Project creation · Issue research · Situation report · to mention any issue, project, or document · Ask Linear… · Editor · New Chat"
+  },
+  {
+   "id": "linear-agent-02-agent-thinking-loading",
+   "name": "Agent thinking",
+   "section": "linear-agent",
+   "pattern": "Chat",
+   "state": "Loading",
+   "theme": "Light",
+   "elements": [
+    "Chat bubble",
+    "Text field"
+   ],
+   "text": "What should I work on first? · Thinking… · I’ll check your assigned issues for active work, priorities, and deadlines to recommend what to tackle first. · Reply… · Editor · New Chat"
+  },
+  {
+   "id": "linear-agent-03-agent-answer-success",
+   "name": "Agent answer",
+   "section": "linear-agent",
+   "pattern": "Chat",
+   "state": "Success",
+   "theme": "Light",
+   "elements": [
+    "Chat bubble",
+    "Chips",
+    "Reactions"
+   ],
+   "text": "What should I work on first? · Worked for 6s · I’d focus on [TES-3 Search results load slowly]���TES-3 Search results load slowly�� first—it’s Urgent and already In Progress. Finishing it before starting another issue avoids splitting your attention. · After that, prioritize [TES-2 Redesign onboarding flow]���TES-2 Redesign onboarding flow�� (High) over [TES-4 Add dark mode to settings]���TES-4 Add dark mode to settings�� (Medium). None of your assigned issues has a due date. · Reply… · Editor · Work prioritization question"
+  },
+  {
+   "id": "linear-agent-04-recent-conversations-default",
+   "name": "Recent conversations",
+   "section": "linear-agent",
+   "pattern": "List",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "Today · Work prioritization question · now · Recent conversations"
+  },
+  {
+   "id": "settings-01-settings-default",
+   "name": "Settings",
+   "section": "settings",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "List",
+    "Tab bar"
+   ],
+   "text": "Workspace · Test · Notifications · Disabled · Display · Automatic · Rate Linear · Send feedback · Support · Privacy · Open source licenses · Log out · Linear for Android 1.113.0 (26120200-external) · Settings"
+  },
+  {
+   "id": "settings-02-appearance-default",
+   "name": "Appearance",
+   "section": "settings",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Dialog",
+    "Radio buttons"
+   ],
+   "text": "Automatic · Light · Dark"
+  },
+  {
+   "id": "settings-03-switch-workspace-default",
+   "name": "Switch workspace",
+   "section": "settings",
+   "pattern": "Picker",
+   "state": "Default",
+   "theme": "Light",
+   "elements": [
+    "Sheet",
+    "List"
+   ],
+   "text": "T · Test · Add an account"
+  },
+  {
+   "id": "dark-mode-01-welcome-dark",
+   "name": "Welcome",
+   "section": "dark-mode",
+   "pattern": "Welcome",
+   "state": "Default",
+   "theme": "Dark",
+   "elements": [
+    "Logo",
+    "Button"
+   ],
+   "text": "Welcome to Linear · Get started"
+  },
+  {
+   "id": "dark-mode-02-inbox-dark",
+   "name": "Inbox",
+   "section": "dark-mode",
+   "pattern": "Inbox",
+   "state": "Default",
+   "theme": "Dark",
+   "elements": [
+    "Tab bar",
+    "List"
+   ],
+   "text": ""
+  },
+  {
+   "id": "dark-mode-03-my-issues-dark",
+   "name": "My issues",
+   "section": "dark-mode",
+   "pattern": "List",
+   "state": "Filled",
+   "theme": "Dark",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "List"
+   ],
+   "text": "In Progress · Search results load slowly · Todo · Redesign onboarding flow · Done · Add dark mode to settings · Assigned · Created · Subscribed · My issues"
+  },
+  {
+   "id": "dark-mode-04-pulse-feed-dark",
+   "name": "Pulse feed",
+   "section": "dark-mode",
+   "pattern": "Feed",
+   "state": "Filled",
+   "theme": "Dark",
+   "elements": [
+    "Tab bar",
+    "Tabs",
+    "Reactions"
+   ],
+   "text": "Today · Mobile app refresh · On track · now · New navigation is ready for review. Search speed is next. · Status · In Progress · Start date · Not set · Dec 25th · You're all caught up · For me · Popular · Recent · Pulse"
+  },
+  {
+   "id": "dark-mode-05-navigation-menu-dark",
+   "name": "Navigation menu",
+   "section": "dark-mode",
+   "pattern": "Navigation",
+   "state": "Default",
+   "theme": "Dark",
+   "elements": [
+    "Tab bar",
+    "Menu"
+   ],
+   "text": "Today · Mobile app refresh · On track · 6m · New navigation is ready for review. Search speed is next. · Status · In Progress · Start date · For me · Popular · Recent · Pulse · T · Test · Inbox · My issues · Favorites · Projects · Views · Teams · Settings · Search"
+  },
+  {
+   "id": "dark-mode-06-issue-detail-dark",
+   "name": "Issue detail",
+   "section": "dark-mode",
+   "pattern": "Detail",
+   "state": "Filled",
+   "theme": "Dark",
+   "elements": [
+    "Chips",
+    "Comment",
+    "Timeline"
+   ],
+   "text": "Add description… · Add sub-issue · Activity · [hidden] created the issue · 12 minutes ago · [hidden] self-assigned the issue · 10m ago · Reproduced on a slow connection. Looking into it. · Reply · In Progress · Urgent · Bug · Project · TES-3 · Search results load slowly · Add comment…"
+  },
+  {
+   "id": "dark-mode-07-new-issue-dark",
+   "name": "New issue",
+   "section": "dark-mode",
+   "pattern": "Create",
+   "state": "Empty",
+   "theme": "Dark",
+   "elements": [
+    "Sheet",
+    "Text field",
+    "Chips"
+   ],
+   "text": "Editor · Issue title · Backlog · Priority · Label · Project · Test"
+  },
+  {
+   "id": "dark-mode-08-project-issues-dark",
+   "name": "Project issues",
+   "section": "dark-mode",
+   "pattern": "Detail",
+   "state": "Filled",
+   "theme": "Dark",
+   "elements": [
+    "Tabs",
+    "List"
+   ],
+   "text": "Backlog · Polish tab bar icons · Overview · Activity · Issues · P-TES-1 · �Mobile app refresh"
+  },
+  {
+   "id": "dark-mode-09-settings-dark",
+   "name": "Settings",
+   "section": "dark-mode",
+   "pattern": "Settings",
+   "state": "Default",
+   "theme": "Dark",
+   "elements": [
+    "List"
+   ],
+   "text": "Workspace · Test · Notifications · Disabled · Display · Automatic · Rate Linear · Send feedback · Support · Privacy · Open source licenses · Log out · Linear for Android 1.113.0 (26120200-external) · Settings"
+  }
+ ],
+ "highlights": [
+  "onboarding-01-welcome-default",
+  "navigation-01-navigation-menu-default",
+  "inbox-01-inbox-with-unread-message-default",
+  "my-issues-02-my-issues-filled",
+  "create-issue-09-new-issue-filled-filled",
+  "issue-detail-01-issue-detail-with-comment-filled",
+  "projects-04-project-icon-and-color-default",
+  "pulse-02-pulse-feed-filled",
+  "filters-and-views-02-display-options-default",
+  "linear-agent-01-linear-agent-empty",
+  "linear-agent-03-agent-answer-success",
+  "dark-mode-03-my-issues-dark"
+ ],
+ "flows": [
+  {
+   "slug": "log-in-with-email",
+   "name": "Log in with email",
+   "steps": [
+    "onboarding-01-welcome-default",
+    "onboarding-02-login-options-default",
+    "onboarding-03-email-login-empty",
+    "onboarding-04-email-login-no-email-entered-error"
+   ]
+  },
+  {
+   "slug": "create-a-workspace",
+   "name": "Create a workspace",
+   "steps": [
+    "onboarding-08-create-workspace-empty",
+    "onboarding-09-create-workspace-filled-filled",
+    "onboarding-10-create-workspace-url-taken-error",
+    "onboarding-11-create-workspace-invalid-url-error",
+    "onboarding-13-notification-permission-default",
+    "inbox-01-inbox-with-unread-message-default"
+   ]
+  },
+  {
+   "slug": "create-an-issue",
+   "name": "Create an issue",
+   "steps": [
+    "my-issues-01-my-issues-empty-empty",
+    "create-issue-01-new-issue-empty",
+    "create-issue-02-new-issue-with-title-filled",
+    "create-issue-03-status-picker-default",
+    "create-issue-04-priority-picker-default",
+    "create-issue-05-label-picker-default",
+    "create-issue-06-assignee-picker-default",
+    "create-issue-07-all-properties-default",
+    "create-issue-08-due-date-picker-default",
+    "create-issue-09-new-issue-filled-filled",
+    "create-issue-10-new-issue-sending-loading",
+    "create-issue-11-issue-created-success"
+   ]
+  },
+  {
+   "slug": "complete-an-issue",
+   "name": "Complete an issue",
+   "steps": [
+    "my-issues-02-my-issues-filled",
+    "issue-detail-10-change-status-default",
+    "issue-detail-11-issue-marked-done-success"
+   ]
+  },
+  {
+   "slug": "edit-an-issue",
+   "name": "Edit an issue",
+   "steps": [
+    "issue-detail-03-issue-actions-default",
+    "issue-detail-06-edit-issue-filled",
+    "issue-detail-07-write-a-comment-filled",
+    "issue-detail-01-issue-detail-with-comment-filled"
+   ]
+  },
+  {
+   "slug": "create-a-project",
+   "name": "Create a project",
+   "steps": [
+    "projects-01-projects-empty-empty",
+    "projects-02-create-options-default",
+    "projects-03-new-project-empty",
+    "projects-04-project-icon-and-color-default",
+    "projects-05-project-status-picker-default",
+    "projects-06-new-project-filled-filled",
+    "projects-07-project-created-success",
+    "projects-08-project-overview-default"
+   ]
+  },
+  {
+   "slug": "post-a-project-update",
+   "name": "Post a project update",
+   "steps": [
+    "projects-09-project-activity-empty-empty",
+    "projects-12-create-from-project-default",
+    "projects-13-new-project-update-empty",
+    "projects-14-project-health-picker-default",
+    "projects-15-project-update-posted-success",
+    "pulse-02-pulse-feed-filled"
+   ]
+  },
+  {
+   "slug": "filter-a-list",
+   "name": "Filter a list",
+   "steps": [
+    "my-issues-02-my-issues-filled",
+    "filters-and-views-03-all-filters-default",
+    "filters-and-views-04-search-filters-filled",
+    "filters-and-views-05-priority-filter-values-default",
+    "filters-and-views-06-filter-applied-filled",
+    "filters-and-views-07-filtered-list-success"
+   ]
+  },
+  {
+   "slug": "search",
+   "name": "Search",
+   "steps": [
+    "navigation-01-navigation-menu-default",
+    "search-01-search-empty",
+    "search-02-search-results-filled",
+    "search-03-search-suggestions-no-matches-empty",
+    "search-04-no-search-results-empty"
+   ]
+  },
+  {
+   "slug": "ask-linear-agent",
+   "name": "Ask Linear Agent",
+   "steps": [
+    "linear-agent-01-linear-agent-empty",
+    "linear-agent-02-agent-thinking-loading",
+    "linear-agent-03-agent-answer-success",
+    "linear-agent-04-recent-conversations-default"
+   ]
+  },
+  {
+   "slug": "browse-a-team",
+   "name": "Browse a team",
+   "steps": [
+    "teams-01-teams-default",
+    "teams-02-team-home-empty",
+    "teams-03-team-sections-default",
+    "teams-04-team-issues-filled",
+    "teams-05-team-documents-empty-empty",
+    "teams-06-team-members-default"
+   ]
+  },
+  {
+   "slug": "change-settings",
+   "name": "Change settings",
+   "steps": [
+    "settings-01-settings-default",
+    "settings-03-switch-workspace-default",
+    "settings-02-appearance-default"
+   ]
+  }
+ ],
+ "elements": [
+  {
+   "id": "buttons-get-started-button",
+   "name": "Get started button",
+   "type": "Buttons",
+   "source": "Welcome",
+   "width": 960,
+   "height": 230
+  },
+  {
+   "id": "buttons-login-button-stack",
+   "name": "Login button stack",
+   "type": "Buttons",
+   "source": "Login options",
+   "width": 820,
+   "height": 650
+  },
+  {
+   "id": "tabs-tab-bar",
+   "name": "Tab bar",
+   "type": "Tabs",
+   "source": "Inbox with unread message",
+   "width": 1020,
+   "height": 230
+  },
+  {
+   "id": "tabs-tab-bar-dark",
+   "name": "Tab bar, dark",
+   "type": "Tabs",
+   "source": "Inbox",
+   "width": 1020,
+   "height": 230
+  },
+  {
+   "id": "tabs-segmented-tabs",
+   "name": "Segmented tabs",
+   "type": "Tabs",
+   "source": "Pulse, empty",
+   "width": 700,
+   "height": 135
+  },
+  {
+   "id": "tabs-tabs-with-filter",
+   "name": "Tabs with filter",
+   "type": "Tabs",
+   "source": "My issues",
+   "width": 880,
+   "height": 135
+  },
+  {
+   "id": "menus-navigation-menu",
+   "name": "Navigation menu",
+   "type": "Menus",
+   "source": "Navigation menu",
+   "width": 800,
+   "height": 1345
+  },
+  {
+   "id": "menus-navigation-menu-dark",
+   "name": "Navigation menu, dark",
+   "type": "Menus",
+   "source": "Navigation menu",
+   "width": 800,
+   "height": 1345
+  },
+  {
+   "id": "menus-issue-actions-menu",
+   "name": "Issue actions menu",
+   "type": "Menus",
+   "source": "Issue actions",
+   "width": 625,
+   "height": 1210
+  },
+  {
+   "id": "menus-copy-submenu",
+   "name": "Copy submenu",
+   "type": "Menus",
+   "source": "Copy options",
+   "width": 625,
+   "height": 550
+  },
+  {
+   "id": "cards-issue-property-chips",
+   "name": "Issue property chips",
+   "type": "Cards",
+   "source": "New issue, filled",
+   "width": 1030,
+   "height": 205
+  },
+  {
+   "id": "cards-comment-card",
+   "name": "Comment card",
+   "type": "Cards",
+   "source": "Issue detail with comment",
+   "width": 1030,
+   "height": 410
+  },
+  {
+   "id": "lists-grouped-issue-list",
+   "name": "Grouped issue list",
+   "type": "Lists",
+   "source": "Team issues",
+   "width": 1080,
+   "height": 950
+  },
+  {
+   "id": "lists-settings-group",
+   "name": "Settings group",
+   "type": "Lists",
+   "source": "Settings",
+   "width": 1030,
+   "height": 440
+  },
+  {
+   "id": "lists-project-row",
+   "name": "Project row",
+   "type": "Lists",
+   "source": "Project created",
+   "width": 775,
+   "height": 225
+  },
+  {
+   "id": "forms-new-issue-form",
+   "name": "New issue form",
+   "type": "Forms",
+   "source": "New issue",
+   "width": 1080,
+   "height": 1439
+  },
+  {
+   "id": "forms-workspace-url-error",
+   "name": "Workspace URL error",
+   "type": "Forms",
+   "source": "Create workspace, URL taken",
+   "width": 1080,
+   "height": 285
+  },
+  {
+   "id": "forms-search-field",
+   "name": "Search field",
+   "type": "Forms",
+   "source": "Search",
+   "width": 1040,
+   "height": 155
+  },
+  {
+   "id": "forms-comment-composer",
+   "name": "Comment composer",
+   "type": "Forms",
+   "source": "Write a comment",
+   "width": 1040,
+   "height": 250
+  },
+  {
+   "id": "forms-agent-composer",
+   "name": "Agent composer",
+   "type": "Forms",
+   "source": "Linear Agent",
+   "width": 1040,
+   "height": 250
+  },
+  {
+   "id": "dialogs-status-picker",
+   "name": "Status picker",
+   "type": "Dialogs",
+   "source": "Status picker",
+   "width": 1020,
+   "height": 920
+  },
+  {
+   "id": "dialogs-priority-picker",
+   "name": "Priority picker",
+   "type": "Dialogs",
+   "source": "Priority picker",
+   "width": 1020,
+   "height": 920
+  },
+  {
+   "id": "dialogs-due-date-picker",
+   "name": "Due date picker",
+   "type": "Dialogs",
+   "source": "Due date picker",
+   "width": 1020,
+   "height": 785
+  },
+  {
+   "id": "dialogs-health-picker",
+   "name": "Health picker",
+   "type": "Dialogs",
+   "source": "Project health picker",
+   "width": 1020,
+   "height": 625
+  },
+  {
+   "id": "dialogs-delete-confirmation",
+   "name": "Delete confirmation",
+   "type": "Dialogs",
+   "source": "Delete confirmation",
+   "width": 740,
+   "height": 490
+  },
+  {
+   "id": "dialogs-appearance-picker",
+   "name": "Appearance picker",
+   "type": "Dialogs",
+   "source": "Appearance",
+   "width": 1020,
+   "height": 475
+  },
+  {
+   "id": "dialogs-color-picker",
+   "name": "Color picker",
+   "type": "Dialogs",
+   "source": "Project icon and color",
+   "width": 1020,
+   "height": 360
+  },
+  {
+   "id": "dialogs-reactions-row",
+   "name": "Reactions row",
+   "type": "Dialogs",
+   "source": "Comment actions",
+   "width": 1040,
+   "height": 175
+  },
+  {
+   "id": "toasts-issue-created-message",
+   "name": "Issue created message",
+   "type": "Toasts",
+   "source": "Issue created",
+   "width": 980,
+   "height": 165
+  },
+  {
+   "id": "toasts-login-error-message",
+   "name": "Login error message",
+   "type": "Toasts",
+   "source": "Login error message",
+   "width": 980,
+   "height": 180
+  },
+  {
+   "id": "empty-states-my-issues-empty",
+   "name": "My issues empty",
+   "type": "Empty states",
+   "source": "My issues, empty",
+   "width": 520,
+   "height": 400
+  },
+  {
+   "id": "empty-states-favorites-empty",
+   "name": "Favorites empty",
+   "type": "Empty states",
+   "source": "Favorites, empty",
+   "width": 540,
+   "height": 270
+  },
+  {
+   "id": "empty-states-project-activity-empty",
+   "name": "Project activity empty",
+   "type": "Empty states",
+   "source": "Project activity, empty",
+   "width": 680,
+   "height": 380
+  },
+  {
+   "id": "swipe-actions-mark-as-unread",
+   "name": "Mark as unread",
+   "type": "Swipe actions",
+   "source": "Swipe to mark unread",
+   "width": 1080,
+   "height": 205
+  },
+  {
+   "id": "swipe-actions-delete-notification",
+   "name": "Delete notification",
+   "type": "Swipe actions",
+   "source": "Swipe to delete",
+   "width": 1080,
+   "height": 205
+  }
+ ],
+ "motion": [
+  "app-launch",
+  "navigation-to-project"
+ ]
+}

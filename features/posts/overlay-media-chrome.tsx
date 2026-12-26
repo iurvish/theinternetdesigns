@@ -25,17 +25,23 @@ type CopyElement = HTMLImageElement | HTMLVideoElement;
 /** A material arriving — scale + blur, critically damped. */
 const SURFACE_SPRING = { type: "spring", duration: 0.34, bounce: 0 } as const;
 
-const CHROME_REVEAL =
+export const CHROME_REVEAL =
   "opacity-0 transition-opacity duration-150 ease-out group-hover/stage:opacity-100 group-focus-within/stage:opacity-100 [@media(hover:none)]:opacity-100";
 
 const CHIP = 34;
 
-function CopyButton({
-  media,
-  getElement,
+/** The copy control itself; what "copy" means is up to the lightbox. */
+export function CopyChip({
+  onCopy,
+  onWarm,
+  label = "Copy image",
 }: {
-  media: CopyableMedia;
-  getElement?: () => CopyElement | null;
+  /** Resolves to whether it reached the clipboard. */
+  onCopy: () => Promise<boolean>;
+  /** The pointer is on it: a chance to get the pixels ready. */
+  onWarm?: () => void;
+  /** Names the image, where there's more than one to copy. */
+  label?: string;
 }) {
   const [state, setState] = useState<"idle" | "loading" | "copied">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -60,15 +66,15 @@ function CopyButton({
           ? "Copied"
           : state === "loading"
             ? "Copying"
-            : "Copy image"
+            : label
       }
       className="size-[34px]"
-      onPointerEnter={() => prefetchCopy(media, getElement?.())}
+      onPointerEnter={onWarm}
       onClick={async (e) => {
         e.stopPropagation();
         if (state === "loading") return;
         setState("loading");
-        const ok = await copySingleMedia(media, getElement?.());
+        const ok = await onCopy();
         if (!ok) {
           setState("idle");
           return;
@@ -249,7 +255,10 @@ export function OverlayMediaActions({
       )}
     >
       {showMute ? <MuteButton muted={muted} onToggle={onToggleMute} /> : null}
-      <CopyButton media={media} getElement={getElement} />
+      <CopyChip
+        onCopy={() => copySingleMedia(media, getElement?.())}
+        onWarm={() => prefetchCopy(media, getElement?.())}
+      />
     </div>
   );
 }

@@ -10,7 +10,7 @@ const globalForDb = globalThis as unknown as {
 function getClient() {
   if (globalForDb.__pg) return globalForDb.__pg;
   const client = postgres(serverEnv().DATABASE_URL, {
-    prepare: false, // Supabase transaction pooler compatibility
+    prepare: false, // transaction-mode pooler (Neon PgBouncer)
     max: 10,
   });
   if (process.env.NODE_ENV !== "production") globalForDb.__pg = client;

@@ -9,6 +9,18 @@ import type { PostListItem } from "./queries";
 import { cn } from "@/lib/utils";
 import { OverlayMediaNav, overlayNavLabels } from "./media-nav-pill";
 import { OverlayMediaActions, OverlayPlayPill } from "./overlay-media-chrome";
+import {
+  CLOSE_MS,
+  DRAWER,
+  FADE,
+  FRAME_SHADOW,
+  OPEN_MORPH,
+  OVERLAY_PANEL,
+  OverlayBackdrop,
+  OverlayRow,
+  PEEK_SCALE,
+  SLIDE,
+} from "./overlay-parts";
 import { CaptionText } from "./caption-text";
 import { ColorSwatches } from "./color-swatches";
 import { prefetchCopy, releaseCopyWarm } from "./copy-media";
@@ -34,28 +46,10 @@ const SOURCE_LABELS: Record<PostListItem["source"], string> = {
   behance: "Behance",
 };
 
-/**
- * Motion vocabulary — pulled from the repo's animation skill so every surface
- * shares one feel. Springs for anything spatial, quick eases for opacity.
- */
-const OPEN_MORPH = { type: "spring", duration: 0.5, bounce: 0.12 } as const;
-const SLIDE = { type: "spring", duration: 0.42, bounce: 0.12 } as const;
-const FADE = { duration: 0.2, ease: [0.23, 1, 0.32, 1] } as const;
-const DRAWER = { duration: 0.4, ease: [0.32, 0.72, 0, 1] } as const;
-
 // Carousel tuning (all relative to the frame width, no hard-coded px).
 const PEEK_OFFSET = 1.06; // centre-to-centre distance of an adjacent slide, × frameW
 // Phones have far less room either side, so neighbours ride closer in to stay visible.
 const PEEK_OFFSET_MOBILE = 0.98;
-const PEEK_SCALE = 0.76; // neighbours shrink so the centre slide is the focus
-
-const FRAME_SHADOW =
-  "0 4px 20px -2px rgba(0,0,0,0.10), 0 2px 6px -1px rgba(0,0,0,0.06)";
-
-// Backdrop / ambient fade on close is stretched to ~match the reverse morph, so
-// the grid card lands exactly as the scrim clears — one unified exit, never a
-// "card still flying home" after the overlay has visually closed.
-const CLOSE_FADE = { duration: 0.42, ease: [0.33, 0, 0.2, 1] } as const;
 
 /**
  * Similar designs, cached per post for the life of the JS realm.
@@ -301,7 +295,7 @@ export function PostOverlay({
     // The morph layer unmounts the instant `closing` flips, kicking off the
     // reverse morph immediately; this only needs to outlast the (now morph-matched)
     // backdrop fade and panel slide so they finish before the portal is torn down.
-    const t = setTimeout(onClose, 460);
+    const t = setTimeout(onClose, CLOSE_MS);
     return () => clearTimeout(t);
   }, [closing, onClose]);
 
@@ -464,27 +458,7 @@ export function PostOverlay({
     // Marked so the feed's ⌘K handler can tell the lightbox is up — both bind
     // window-level arrow/Escape keys and would otherwise fight.
     <div data-post-overlay="" className="fixed inset-0 z-[100] flex flex-col md:block">
-      {/* Backdrop */}
-      <motion.div
-        className="absolute inset-0 bg-black/30 backdrop-blur-[16px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: closing ? 0 : 1 }}
-        transition={closing ? CLOSE_FADE : FADE}
-        onClick={requestClose}
-      />
-
-      {/* Ambient light streaks (decorative) */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 overflow-hidden mix-blend-soft-light"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: closing ? 0 : 1 }}
-        transition={closing ? CLOSE_FADE : { duration: 0.5 }}
-      >
-        <div className="absolute -left-40 -top-40 h-[900px] w-[520px] rotate-[-60deg] rounded-full bg-white/40 blur-[120px]" />
-        <div className="absolute left-1/3 -top-60 h-[1000px] w-[620px] rotate-[-55deg] rounded-full bg-white/30 blur-[140px]" />
-        <div className="absolute right-10 -top-40 h-[900px] w-[520px] rotate-[-115deg] rounded-full bg-white/30 blur-[120px]" />
-      </motion.div>
+      <OverlayBackdrop closing={closing} onClick={requestClose} />
 
       {/* Carousel stage. On mobile it fills the top flex region; on desktop it
           sits left of the info sidebar. Scrolls vertically so similar posts sit
@@ -698,11 +672,7 @@ export function PostOverlay({
 
       {/* Info — bottom drawer on mobile, right sidebar on desktop */}
       <motion.aside
-        className={cn(
-          "z-30 flex shrink-0 flex-col bg-[#f7f7f7]",
-          "rounded-t-2xl border-t border-[#e3e5e8] shadow-[0_-4px_24px_-4px_rgba(0,0,0,0.08)]",
-          "md:absolute md:inset-y-0 md:right-0 md:w-[340px] md:overflow-y-auto md:rounded-none md:border-l md:border-t-0 md:p-4 md:shadow-none",
-        )}
+        className={OVERLAY_PANEL}
         initial={isMobile ? { y: "100%", opacity: 0 } : { x: 360, opacity: 0 }}
         animate={
           isMobile
@@ -1057,7 +1027,7 @@ function PostInfoContent({
   /** Figma 58:2608 — Source / Category / Colors / Interaction (no Tags). */
   const metaRows = (
     <div className="flex flex-col">
-      <Row label="Source">
+      <OverlayRow label="Source">
         <Link
           href={post.sourceUrl}
           target="_blank"
@@ -1067,19 +1037,19 @@ function PostInfoContent({
           {SOURCE_LABELS[post.source] ?? "X"}
           <ExternalLink className="size-3.5" />
         </Link>
-      </Row>
+      </OverlayRow>
       {post.categories[0] ? (
-        <Row label="Category">
+        <OverlayRow label="Category">
           <span className="text-black">{post.categories[0].name}</span>
-        </Row>
+        </OverlayRow>
       ) : null}
-      <Row label="Colors">
+      <OverlayRow label="Colors">
         <ColorSwatches colors={post.colors} />
-      </Row>
+      </OverlayRow>
       {post.interaction ? (
-        <Row label="Interaction">
+        <OverlayRow label="Interaction">
           <span className="text-black">{post.interaction}</span>
-        </Row>
+        </OverlayRow>
       ) : null}
     </div>
   );
@@ -1190,15 +1160,6 @@ function PostInfoContent({
           </AnimatePresence>
         </div>
       ) : null}
-    </div>
-  );
-}
-
-function Row({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center justify-between border-b border-[#e3e5e8] py-3 text-sm shadow-[0px_1px_0px_0px_white]">
-      <span className="text-[#717376]">{label}</span>
-      <div className="text-sm">{children}</div>
     </div>
   );
 }
