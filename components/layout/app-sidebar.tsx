@@ -14,6 +14,8 @@ export const SIDEBAR_WIDTH = "16rem";
 
 const GITHUB_REPO_URL = "https://github.com/iurvish/theinternetdesigns";
 const COFFEE_URL = "https://buymeacoffee.com/iurvish";
+/** Hidden for now; flip to bring the button back. */
+const SHOW_COFFEE: boolean = false;
 
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink/35";
@@ -342,32 +344,34 @@ export function SidebarContent({
 
       <div className="min-h-6 flex-1" />
 
-      <a
-        href={COFFEE_URL}
-        target="_blank"
-        rel="noreferrer"
-        className={cn(
-          // Their own yellow around their own button, so the two read as one
-          // full-width control.
-          "flex shrink-0 items-center justify-center rounded-xl bg-[#ffdd00]",
-          sheet ? "h-12" : "h-11",
-          "shadow-[inset_0_0_0_1px_rgba(16,24,40,0.08),0_1px_2px_rgba(16,24,40,0.08)]",
-          "transition-[filter,scale] duration-150 ease-out hover:brightness-[0.97]",
-          "active:scale-[0.97] motion-reduce:active:scale-100",
-          FOCUS,
-        )}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- Buy Me a
-            Coffee's own button, served from their CDN as they publish it. */}
-        <img
-          src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-          alt="Buy me a coffee"
-          width={545}
-          height={153}
-          // The clip trims the image's own faint rim.
-          className="h-10 w-auto [clip-path:inset(8%_4%)]"
-        />
-      </a>
+      {SHOW_COFFEE ? (
+        <a
+          href={COFFEE_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={cn(
+            // Their own yellow around their own button, so the two read as one
+            // full-width control.
+            "flex shrink-0 items-center justify-center rounded-xl bg-[#ffdd00]",
+            sheet ? "h-12" : "h-11",
+            "shadow-[inset_0_0_0_1px_rgba(16,24,40,0.08),0_1px_2px_rgba(16,24,40,0.08)]",
+            "transition-[filter,scale] duration-150 ease-out hover:brightness-[0.97]",
+            "active:scale-[0.97] motion-reduce:active:scale-100",
+            FOCUS,
+          )}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- Buy Me a
+              Coffee's own button, served from their CDN as they publish it. */}
+          <img
+            src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
+            alt="Buy me a coffee"
+            width={545}
+            height={153}
+            // The clip trims the image's own faint rim.
+            className="h-10 w-auto [clip-path:inset(8%_4%)]"
+          />
+        </a>
+      ) : null}
 
       <a
         href={GITHUB_REPO_URL}
